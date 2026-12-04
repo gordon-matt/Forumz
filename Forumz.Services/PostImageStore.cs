@@ -27,7 +27,7 @@ public interface IPostImageStore
 /// Writes post images into <see cref="IPostImageLocation"/>, which is the Pickstack upload folder when the host has one.
 /// Each file gets its own name, so one upload cannot replace another.
 /// </summary>
-public sealed class PostImageStore(IPostImageLocation location, ILogger<PostImageStore> logger) : IPostImageStore
+public sealed class PostImageStore(IPostImageLocation location, ILogger<PostImageStore> logger, IStringLocalizer localizer) : IPostImageStore
 {
     private const long MaxBytes = 2 * 1024 * 1024;
 
@@ -37,17 +37,17 @@ public sealed class PostImageStore(IPostImageLocation location, ILogger<PostImag
         string? extension = ExtensionFor(contentType);
         if (extension is null)
         {
-            return Result<string>.Invalid(new ValidationError(nameof(contentType), "Use a JPEG, PNG, GIF, or WebP image."));
+            return Result<string>.Invalid(new ValidationError(nameof(contentType), localizer[ForumzStrings.Errors.UseImage]));
         }
 
         if (content is null)
         {
-            return Result<string>.Invalid(new ValidationError(nameof(content), "Choose an image."));
+            return Result<string>.Invalid(new ValidationError(nameof(content), localizer[ForumzStrings.Errors.ChooseImage]));
         }
 
         if (string.IsNullOrWhiteSpace(location.PhysicalPath))
         {
-            return Result<string>.Error("The site has no upload folder.");
+            return Result<string>.Error(localizer[ForumzStrings.Errors.NoUploadFolder]);
         }
 
         Directory.CreateDirectory(location.PhysicalPath);
@@ -67,7 +67,7 @@ public sealed class PostImageStore(IPostImageLocation location, ILogger<PostImag
                     total += read;
                     if (total > MaxBytes)
                     {
-                        return Result<string>.Invalid(new ValidationError(nameof(content), "Keep the image under 2 MB."));
+                        return Result<string>.Invalid(new ValidationError(nameof(content), localizer[ForumzStrings.Errors.ImageTooBig]));
                     }
 
                     await output.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
@@ -75,7 +75,7 @@ public sealed class PostImageStore(IPostImageLocation location, ILogger<PostImag
 
                 if (total == 0)
                 {
-                    return Result<string>.Invalid(new ValidationError(nameof(content), "Choose an image."));
+                    return Result<string>.Invalid(new ValidationError(nameof(content), localizer[ForumzStrings.Errors.ChooseImage]));
                 }
             }
 

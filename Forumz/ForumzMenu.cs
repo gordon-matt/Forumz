@@ -1,10 +1,13 @@
 using Heroicsoft.NetForge.Components.Navigation;
+using Localize;
 
 namespace Forumz;
 
 /// <summary>Puts the forum on a host that draws the shared NetForge menu. The link leaves this document.</summary>
 public sealed class ForumzMenuContributor(IOptions<ForumzOptions> options) : INetForgeMenuContributor
 {
+    private readonly IStringLocalizer text = new LanguagePackLocalizer([]);
+
     /// <inheritdoc />
     public string Name => "Forumz";
 
@@ -14,7 +17,7 @@ public sealed class ForumzMenuContributor(IOptions<ForumzOptions> options) : INe
     /// <inheritdoc />
     public void Contribute(INetForgeMenuGroupBuilder group, Action<NetForgeMenuItemOptions>? configure) => group.AddCustom(item =>
     {
-        item.Title = options.Value.Title;
+        item.Title = options.Value.Title == "Forums" ? text[ForumzStrings.Common.Forums] : options.Value.Title;
         item.Icon = "chat";
         item.Url = options.Value.BasePath;
         item.External = options.Value.PublicLayout is null;

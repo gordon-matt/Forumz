@@ -92,6 +92,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseDemoSignIn();
 app.UseAntiforgery();
+app.UseForumz();
 app.UsePickstack();
 app.MapControllers();
 app.MapDemoAuth();

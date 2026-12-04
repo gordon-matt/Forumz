@@ -2,33 +2,33 @@
 @inject IUserContextService Users
 @inject NavigationManager Navigation
 
-<nav class="fz-subnav" aria-label="Forums">
+<nav class="fz-subnav" aria-label="@L[ForumzStrings.Common.Forums]">
     <div class="fz-subnav-links">
-        <NavLink href="@Urls.Home" Match="NavLinkMatch.All">Forums</NavLink>
-        <NavLink href="@Urls.To("active")">Active</NavLink>
-        <NavLink href="@Urls.To("search")">Search</NavLink>
+        <NavLink href="@Urls.Home" Match="NavLinkMatch.All">@L[ForumzStrings.Common.Forums]</NavLink>
+        <NavLink href="@Urls.To("active")">@L[ForumzStrings.Common.Active]</NavLink>
+        <NavLink href="@Urls.To("search")">@L[ForumzStrings.Common.Search]</NavLink>
         @if (signedIn)
         {
-            <NavLink href="@Urls.To("subscriptions")">Subscriptions</NavLink>
-            <NavLink href="@Urls.To("messages")">Messages</NavLink>
+            <NavLink href="@Urls.To("subscriptions")">@L[ForumzStrings.Common.Subscriptions]</NavLink>
+            <NavLink href="@Urls.To("messages")">@L[ForumzStrings.Common.Messages]</NavLink>
             <NavLink href="@Urls.To("profile")">@account</NavLink>
         }
     </div>
     <form class="fz-subnav-search" @onsubmit="Search" @onsubmit:preventDefault>
-        <input class="fz-subnav-input" @bind="term" @bind:event="oninput" placeholder="Search topics" aria-label="Search topics" />
+        <input class="fz-subnav-input" @bind="term" @bind:event="oninput" placeholder="@L[ForumzStrings.Nav.SearchTopics]" aria-label="@L[ForumzStrings.Nav.SearchTopics]" />
     </form>
 </nav>
 
 @code {
     private bool signedIn;
-    private string account = "Profile";
+    private string account = string.Empty;
     private string term = string.Empty;
 
     protected override void OnInitialized()
     {
         signedIn = Users.IsAuthenticated();
         string? name = Users.GetCurrentUserName();
-        account = string.IsNullOrWhiteSpace(name) ? "Profile" : name;
+        account = string.IsNullOrWhiteSpace(name) ? L[ForumzStrings.Common.Profile] : name;
     }
 
     private void Search()

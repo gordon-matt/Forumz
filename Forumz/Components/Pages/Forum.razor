@@ -4,21 +4,21 @@
 @inject NavigationManager Navigation
 @inject ToastService Toasts
 
-<PageTitle>@(model?.Name ?? "Forum")</PageTitle>
+<PageTitle>@(model?.Name ?? L[ForumzStrings.Common.Forum])</PageTitle>
 
 <div class="fz-page">
     @if (loading)
     {
-        <p class="nf-muted">Loading…</p>
+        <p class="nf-muted">@L[ForumzStrings.Common.Loading]</p>
     }
     else if (error is not null)
     {
-        <EmptyState Icon="warning" Title="This forum could not be opened" Description="@error" />
+        <EmptyState Icon="warning" Title="@L[ForumzStrings.ForumPage.CouldNotOpen]" Description="@error" />
     }
     else if (model is not null)
     {
-        <nav class="nf-breadcrumbs" aria-label="Breadcrumb">
-            <a href="@Urls.Home">Forums</a>
+        <nav class="nf-breadcrumbs" aria-label="@L[ForumzStrings.Common.Forums]">
+            <a href="@Urls.Home">@L[ForumzStrings.Common.Forums]</a>
             <span aria-hidden="true">/</span>
             <span>@model.GroupName</span>
             <span aria-hidden="true">/</span>
@@ -28,19 +28,19 @@
             <Actions>
                 @if (model.CanSubscribe)
                 {
-                    <button type="button" class="nf-button" @onclick="ToggleSubscriptionAsync">@(model.IsSubscribed ? "Unsubscribe" : "Subscribe")</button>
+                    <button type="button" class="nf-button" @onclick="ToggleSubscriptionAsync">@(model.IsSubscribed ? L[ForumzStrings.Common.Unsubscribe] : L[ForumzStrings.Common.Subscribe])</button>
                 }
                 @if (feedsEnabled)
                 {
-                    <a class="nf-button" href="@Urls.To($"forum/{model.Id}/feed")" data-enhance-nav="false">RSS</a>
+                    <a class="nf-button" href="@Urls.To($"forum/{model.Id}/feed")" data-enhance-nav="false">@L[ForumzStrings.Common.RSS]</a>
                 }
                 @if (model.CanStartTopic)
                 {
-                    <a class="nf-button nf-button-primary" href="@Urls.To($"forum/{model.Id}/new")">New topic</a>
+                    <a class="nf-button nf-button-primary" href="@Urls.To($"forum/{model.Id}/new")">@L[ForumzStrings.ForumPage.NewTopic]</a>
                 }
             </Actions>
         </ForumHeading>
-        <TopicTable Topics="model.Topics" Relative="relative" EmptyTitle="No topics yet" EmptyDescription="Be the first to start one." />
+        <TopicTable Topics="model.Topics" Relative="relative" EmptyTitle="@L[ForumzStrings.ForumPage.NoTopicsYet]" EmptyDescription="@L[ForumzStrings.ForumPage.BeTheFirst]" />
         <Pager PageNumber="model.PageNumber" PageSize="model.PageSize" TotalCount="model.TotalCount" PageSizes="sizes" PageNumberChanged="Go" />
     }
 </div>

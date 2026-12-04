@@ -176,7 +176,7 @@ public sealed partial class ForumService
 
     /// <inheritdoc />
     public Task<Result<TopicListModel>> GetActiveAsync(int? forumId, int pageNumber, CancellationToken cancellationToken = default) =>
-        ListTopicsAsync(forumId, null, pageNumber, "Active discussions", null, cancellationToken);
+        ListTopicsAsync(forumId, null, pageNumber, localizer[ForumzStrings.Active.Title], null, cancellationToken);
 
     /// <inheritdoc />
     public async Task<Result<TopicListModel>> SearchAsync(string keywords, int? forumId, int pageNumber, CancellationToken cancellationToken = default)
@@ -192,8 +192,8 @@ public sealed partial class ForumService
         return term.Length < preference.SearchMinimumLength
             ? Result<TopicListModel>.Invalid(new ValidationError(
                 nameof(keywords),
-                $"Enter at least {preference.SearchMinimumLength} characters."))
-            : await ListTopicsAsync(forumId, term.ToLowerInvariant(), pageNumber, $"Results for \"{term}\"", null, cancellationToken);
+                localizer[ForumzStrings.Errors.SearchTooShort, preference.SearchMinimumLength]))
+            : await ListTopicsAsync(forumId, term.ToLowerInvariant(), pageNumber, localizer[ForumzStrings.Search.ResultsFor, term], null, cancellationToken);
     }
 
     private async Task<Result<TopicListModel>> ListTopicsAsync(
@@ -268,7 +268,7 @@ public sealed partial class ForumService
 
         return Result<TopicListModel>.Success(new TopicListModel(
             title,
-            pageItems.Select(topic => ToRow(topic, forumNames.GetValueOrDefault(topic.ForumId, "Forum"), names)).ToList(),
+            pageItems.Select(topic => ToRow(topic, forumNames.GetValueOrDefault(topic.ForumId, localizer[ForumzStrings.Common.Forum]), names)).ToList(),
             page,
             pageSize,
             total));
@@ -286,11 +286,11 @@ public sealed partial class ForumService
         var preference = await PreferenceAsync(cancellationToken);
         if (!preference.FeedsEnabled)
         {
-            return Result<FeedModel>.NotFound("Feeds are turned off.");
+            return Result<FeedModel>.NotFound(localizer[ForumzStrings.Errors.FeedsOff]);
         }
 
         string title = options.Value.Title;
-        string description = "Latest discussions";
+        string description = localizer[ForumzStrings.Feed.Latest];
         if (forumId is int selected)
         {
             var forum = await FindForumAsync(selected, cancellationToken);

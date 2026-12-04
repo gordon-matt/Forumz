@@ -103,7 +103,7 @@ public partial class PostComposer : IDisposable
         }
 
         bool hasContent = !string.IsNullOrWhiteSpace(Text);
-        if (hasContent && !await Dialogs.ConfirmAsync("Change editor", "The post is converted so the wording stays. Switching back keeps it as it is now.", "Change editor"))
+        if (hasContent && !await Dialogs.ConfirmAsync(L[ForumzStrings.Compose.ChangeEditorTitle], L[ForumzStrings.Compose.ChangeEditorBody], L[ForumzStrings.Compose.ChangeEditor]))
         {
             return;
         }
@@ -135,7 +135,7 @@ public partial class PostComposer : IDisposable
         }
         catch (JSException)
         {
-            pickError = "The image could not be chosen.";
+            pickError = L[ForumzStrings.Compose.ImageNotChosen];
         }
     }
 
@@ -149,7 +149,7 @@ public partial class PostComposer : IDisposable
         }
         catch (JSException)
         {
-            pickError = "The file picker did not open. Check that the site registers a Pickstack file manager.";
+            pickError = L[ForumzStrings.Compose.PickerClosed];
         }
     }
 
@@ -164,7 +164,7 @@ public partial class PostComposer : IDisposable
             if (!outcome.Ok || string.IsNullOrWhiteSpace(outcome.Url))
             {
                 pickError = string.IsNullOrWhiteSpace(outcome.Message)
-                    ? "The image could not be uploaded. Try a smaller image."
+                    ? L[ForumzStrings.Compose.ImageFailed]
                     : outcome.Message;
                 return;
             }
@@ -176,7 +176,7 @@ public partial class PostComposer : IDisposable
         }
         catch (JSException)
         {
-            pickError = "The image could not be uploaded. Try a smaller image.";
+            pickError = L[ForumzStrings.Compose.ImageFailed];
         }
     }
 

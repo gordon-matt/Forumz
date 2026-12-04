@@ -50,7 +50,7 @@ public sealed class PostImageStoreTests : IDisposable
     }
 
     private PostImageStore Create() =>
-        new(new FixedLocation(root, "/Media/Uploads/"), NullLogger<PostImageStore>.Instance);
+        new(new FixedLocation(root, "/Media/Uploads/"), NullLogger<PostImageStore>.Instance, new Localize.LanguagePackLocalizer([]));
 
     private sealed class FixedLocation(string physicalPath, string requestPath) : IPostImageLocation
     {

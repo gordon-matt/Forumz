@@ -3,13 +3,13 @@
 @inject IOptions<ForgeUiOptions> UiOptions
 
 <!DOCTYPE html>
-<html lang="en" data-theme="@InitialTheme" data-nf-storage-key="@StorageKey">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name" data-theme="@InitialTheme" data-nf-storage-key="@StorageKey">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="@($"{Options.Value.BasePath}/")" />
-    <title>@Options.Value.Title</title>
+    <title>@(Options.Value.Title == "Forums" ? L[ForumzStrings.Common.Forums] : Options.Value.Title)</title>
     @if (IconUrl is not null)
     {
         <link rel="icon" href="@IconUrl" />

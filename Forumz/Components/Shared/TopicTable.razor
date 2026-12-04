@@ -8,13 +8,13 @@ else
         <table>
             <thead>
                 <tr>
-                    <th scope="col">Topic</th>
+                    <th scope="col">@L[ForumzStrings.Common.Topic]</th>
                     @if (ShowForum)
                     {
-                        <th class="fz-forum-cell" scope="col">Forum</th>
+                        <th class="fz-forum-cell" scope="col">@L[ForumzStrings.Common.Forum]</th>
                     }
-                    <th class="fz-count" scope="col">Activity</th>
-                    <th class="fz-latest" scope="col">Last post</th>
+                    <th class="fz-count" scope="col">@L[ForumzStrings.Home.Activity]</th>
+                    <th class="fz-latest" scope="col">@L[ForumzStrings.Home.LastPost]</th>
                 </tr>
             </thead>
             <tbody>
@@ -26,23 +26,23 @@ else
                                 <a href="@Urls.To($"topic/{topic.Id}")">@topic.Subject</a>
                                 @if (topic.TopicType != ForumTopicType.Normal)
                                 {
-                                    <span class="nf-badge nf-badge-accent">@topic.TopicType</span>
+                                    <span class="nf-badge nf-badge-accent">@(topic.TopicType == ForumTopicType.Sticky ? L[ForumzStrings.Topics.Sticky] : L[ForumzStrings.Topics.Announcement])</span>
                                 }
                             </div>
-                            <div class="fz-sub">Started by @topic.AuthorName</div>
+                            <div class="fz-sub">@L[ForumzStrings.Topics.StartedBy, topic.AuthorName]</div>
                         </td>
                         @if (ShowForum)
                         {
                             <td class="fz-forum-cell"><a href="@Urls.To($"forum/{topic.ForumId}")">@topic.ForumName</a></td>
                         }
                         <td class="fz-count">
-                            <span><b>@topic.ReplyCount</b> replies</span>
-                            <span><b>@topic.Views</b> views</span>
+                            <span>@L[ForumzStrings.Topics.Replies, topic.ReplyCount]</span>
+                            <span>@L[ForumzStrings.Topics.Views, topic.Views]</span>
                         </td>
                         <td class="fz-latest">
                             @if (topic.LastPostTime is DateTime whenUtc)
                             {
-                                <span title="@ForumTime.Exact(whenUtc)">@ForumTime.Format(whenUtc, Relative, Clock)</span>
+                                <span title="@ForumTime.Exact(whenUtc)">@ForumTime.Format(whenUtc, Relative, Clock, L)</span>
                                 <div class="fz-sub">@topic.LastAuthorName</div>
                             }
                         </td>
@@ -64,10 +64,10 @@ else
     public bool Relative { get; set; } = true;
 
     [Parameter]
-    public string EmptyTitle { get; set; } = "No topics yet";
+    public string EmptyTitle { get; set; } = string.Empty;
 
     [Parameter]
-    public string EmptyDescription { get; set; } = "Start one, or check back later.";
+    public string EmptyDescription { get; set; } = string.Empty;
 
     [Inject]
     private TimeProvider Clock { get; set; } = default!;

@@ -93,10 +93,10 @@ public sealed partial class ForumService
 
         if (request is null)
         {
-            return Result<int>.Invalid(new ValidationError(nameof(request), "A group is required."));
+            return Result<int>.Invalid(new ValidationError(nameof(request), localizer[ForumzStrings.Errors.NeedGroup]));
         }
 
-        var name = RequiredText(request.Name, nameof(request.Name), Constants.MaxLengths.Name, "Give the group a name.");
+        var name = RequiredText(request.Name, nameof(request.Name), Constants.MaxLengths.Name, localizer[ForumzStrings.Errors.NeedGroupName]);
         if (!name.IsSuccess)
         {
             return name.To<int>();
@@ -124,7 +124,7 @@ public sealed partial class ForumService
 
         if (group is null)
         {
-            return Result<int>.NotFound("That group was not found.");
+            return Result<int>.NotFound(localizer[ForumzStrings.Errors.GroupMissing]);
         }
 
         group.Name = name.Value;
@@ -152,7 +152,7 @@ public sealed partial class ForumService
 
         if (group is null)
         {
-            return Result.NotFound("That group was not found.");
+            return Result.NotFound(localizer[ForumzStrings.Errors.GroupMissing]);
         }
 
         var children = await forums.FindAsync(new SearchOptions<Forum>
@@ -163,7 +163,7 @@ public sealed partial class ForumService
 
         if (children.Count > 0)
         {
-            return Result.Invalid(new ValidationError(nameof(groupId), "Delete the forums in this group first."));
+            return Result.Invalid(new ValidationError(nameof(groupId), localizer[ForumzStrings.Errors.DeleteForumsFirst]));
         }
 
         await groups.DeleteAsync(group, Token(cancellationToken));
@@ -182,7 +182,7 @@ public sealed partial class ForumService
 
         if (request is null)
         {
-            return Result<int>.Invalid(new ValidationError(nameof(request), "A forum is required."));
+            return Result<int>.Invalid(new ValidationError(nameof(request), localizer[ForumzStrings.Errors.NeedForum]));
         }
 
         var group = await groups.FindOneAsync(new SearchOptions<ForumGroup>
@@ -193,10 +193,10 @@ public sealed partial class ForumService
 
         if (group is null)
         {
-            return Result<int>.NotFound("That group was not found.");
+            return Result<int>.NotFound(localizer[ForumzStrings.Errors.GroupMissing]);
         }
 
-        var name = RequiredText(request.Name, nameof(request.Name), Constants.MaxLengths.Name, "Give the forum a name.");
+        var name = RequiredText(request.Name, nameof(request.Name), Constants.MaxLengths.Name, localizer[ForumzStrings.Errors.NeedForumName]);
         if (!name.IsSuccess)
         {
             return name.To<int>();
@@ -205,7 +205,7 @@ public sealed partial class ForumService
         string description = request.Description?.Trim() ?? string.Empty;
         if (description.Length > Constants.MaxLengths.Description)
         {
-            return Result<int>.Invalid(new ValidationError(nameof(request.Description), $"Keep the description to {Constants.MaxLengths.Description} characters."));
+            return Result<int>.Invalid(new ValidationError(nameof(request.Description), localizer[ForumzStrings.Errors.DescriptionTooLong, Constants.MaxLengths.Description]));
         }
 
         if (request.Id is null or 0)
@@ -226,7 +226,7 @@ public sealed partial class ForumService
         var forum = await forums.FindOneAsync(request.Id.Value);
         if (forum is null || (forum.ForumGroupId != group.Id && !await GroupInTenantAsync(forum.ForumGroupId, cancellationToken)))
         {
-            return Result<int>.NotFound("That forum was not found.");
+            return Result<int>.NotFound(localizer[ForumzStrings.Errors.ForumMissing]);
         }
 
         var owning = await groups.FindOneAsync(new SearchOptions<ForumGroup>
@@ -237,7 +237,7 @@ public sealed partial class ForumService
 
         if (owning is null)
         {
-            return Result<int>.NotFound("That forum was not found.");
+            return Result<int>.NotFound(localizer[ForumzStrings.Errors.ForumMissing]);
         }
 
         forum.ForumGroupId = group.Id;
@@ -316,7 +316,7 @@ public sealed partial class ForumService
 
         if (request is null)
         {
-            return Result.Invalid(new ValidationError(nameof(request), "Settings are required."));
+            return Result.Invalid(new ValidationError(nameof(request), localizer[ForumzStrings.Errors.NeedSettings]));
         }
 
         var preference = await PreferenceAsync(cancellationToken);
@@ -361,7 +361,7 @@ public sealed partial class ForumService
         });
 
         return member is null
-            ? Result<MemberProfileModel>.NotFound("Your profile was not found.")
+            ? Result<MemberProfileModel>.NotFound(localizer[ForumzStrings.Errors.ProfileMissing])
             : Result<MemberProfileModel>.Success(new MemberProfileModel(member.DisplayName, member.Signature, member.PostCount));
     }
 
@@ -376,10 +376,10 @@ public sealed partial class ForumService
 
         if (request is null)
         {
-            return Result.Invalid(new ValidationError(nameof(request), "A profile is required."));
+            return Result.Invalid(new ValidationError(nameof(request), localizer[ForumzStrings.Errors.NeedProfile]));
         }
 
-        var name = RequiredText(request.DisplayName, nameof(request.DisplayName), Constants.MaxLengths.DisplayName, "Give yourself a name.");
+        var name = RequiredText(request.DisplayName, nameof(request.DisplayName), Constants.MaxLengths.DisplayName, localizer[ForumzStrings.Errors.NeedDisplayName]);
         if (!name.IsSuccess)
         {
             return name.ToVoid();
@@ -388,7 +388,7 @@ public sealed partial class ForumService
         string signature = request.Signature?.Trim() ?? string.Empty;
         if (signature.Length > Constants.MaxLengths.Signature)
         {
-            return Result.Invalid(new ValidationError(nameof(request.Signature), $"Keep the signature to {Constants.MaxLengths.Signature} characters."));
+            return Result.Invalid(new ValidationError(nameof(request.Signature), localizer[ForumzStrings.Errors.SignatureTooLong, Constants.MaxLengths.Signature]));
         }
 
         await TouchMemberAsync(writer.Value, name.Value, 0, cancellationToken);
@@ -400,7 +400,7 @@ public sealed partial class ForumService
 
         if (member is null)
         {
-            return Result.NotFound("Your profile was not found.");
+            return Result.NotFound(localizer[ForumzStrings.Errors.ProfileMissing]);
         }
 
         member.Signature = signature;

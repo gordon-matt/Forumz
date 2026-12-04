@@ -8,20 +8,20 @@
 @inject IJSRuntime Js
 @inject ToastService Toasts
 
-<PageTitle>Profile</PageTitle>
+<PageTitle>@L[ForumzStrings.Common.Profile]</PageTitle>
 
 <div class="fz-page">
     @if (loading)
     {
-        <p class="nf-muted">Loading…</p>
+        <p class="nf-muted">@L[ForumzStrings.Common.Loading]</p>
     }
     else if (error is not null)
     {
-        <EmptyState Icon="warning" Title="Your profile could not be loaded" Description="@error" />
+        <EmptyState Icon="warning" Title="@L[ForumzStrings.Profile.CouldNotLoad]" Description="@error" />
     }
     else
     {
-        <ForumHeading Title="Your profile" Description="@($"{posts} posts")" />
+        <ForumHeading Title="@L[ForumzStrings.Profile.Title]" Description="@L[ForumzStrings.Profile.Posts, posts]" />
         @if (photosEnabled)
         {
             <div class="fz-profile-photo">
@@ -37,24 +37,24 @@
                 </span>
                 <div>
                     <InputFile @ref="photoInput" OnChange="UploadPhotoAsync" accept="image/jpeg,image/png,image/gif,image/webp" />
-                    <span class="nf-hint">JPEG, PNG, GIF, or WebP. Up to 2 MB.</span>
+                    <span class="nf-hint">@L[ForumzStrings.Profile.PhotoHint]</span>
                     @if (!string.IsNullOrEmpty(photoUri))
                     {
-                        <button type="button" class="nf-button" @onclick="RemovePhotoAsync">Remove photo</button>
+                        <button type="button" class="nf-button" @onclick="RemovePhotoAsync">@L[ForumzStrings.Profile.RemovePhoto]</button>
                     }
                 </div>
             </div>
         }
         <EditForm Model="form" OnValidSubmit="SaveAsync">
-            <Field Label="Display name" For="profile-name">
+            <Field Label="@L[ForumzStrings.Profile.DisplayName]" For="profile-name">
                 <InputText id="profile-name" class="nf-input" @bind-Value="form.DisplayName" />
-                <span class="nf-hint">This is the name on your posts. People use it when they send you a message.</span>
+                <span class="nf-hint">@L[ForumzStrings.Profile.DisplayNameHint]</span>
             </Field>
-            <Field Label="Signature" For="profile-signature">
+            <Field Label="@L[ForumzStrings.Profile.Signature]" For="profile-signature">
                 <InputTextArea id="profile-signature" class="nf-textarea" rows="4" @bind-Value="form.Signature" />
             </Field>
             <div class="nf-form-actions">
-                <button type="submit" class="nf-button nf-button-primary" disabled="@saving">Save</button>
+                <button type="submit" class="nf-button nf-button-primary" disabled="@saving">@L[ForumzStrings.Common.Save]</button>
             </div>
         </EditForm>
     }
@@ -107,17 +107,17 @@
             if (!outcome.Ok)
             {
                 Toasts.Error(string.IsNullOrWhiteSpace(outcome.Message)
-                    ? "The photo could not be uploaded. Try a smaller image."
+                    ? L[ForumzStrings.Profile.PhotoFailed]
                     : outcome.Message);
                 return;
             }
 
             photoUri = outcome.PhotoUri;
-            Toasts.Success("Photo saved.");
+            Toasts.Success(L[ForumzStrings.Profile.PhotoSaved]);
         }
         catch (JSException)
         {
-            Toasts.Error("The photo could not be uploaded. Try a smaller image.");
+            Toasts.Error(L[ForumzStrings.Profile.PhotoFailed]);
         }
     }
 
@@ -137,7 +137,7 @@
         }
 
         photoUri = string.Empty;
-        Toasts.Success("Photo removed.");
+        Toasts.Success(L[ForumzStrings.Profile.PhotoRemoved]);
     }
 
     private async Task SaveAsync()
@@ -156,7 +156,7 @@
             return;
         }
 
-        Toasts.Success("Profile saved.");
+        Toasts.Success(L[ForumzStrings.Profile.Saved]);
     }
 
     private sealed class PhotoUploadOutcome

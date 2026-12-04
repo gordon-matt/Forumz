@@ -5,4 +5,8 @@
 		<PackageTags>forums;forumz</PackageTags>
 	</PropertyGroup>
 
+	<ItemGroup>
+		<PackageReference Include="Localize.Core" />
+	</ItemGroup>
+
 </Project>

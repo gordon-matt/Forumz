@@ -3,22 +3,22 @@
 @inject ForumUrls Urls
 @inject NavigationManager Navigation
 
-<PageTitle>Search</PageTitle>
+<PageTitle>@L[ForumzStrings.Common.Search]</PageTitle>
 
 <div class="fz-page">
-    <ForumHeading Title="Search" Description="Looks through subjects and posts." />
+    <ForumHeading Title="@L[ForumzStrings.Common.Search]" Description="@L[ForumzStrings.Search.Description]" />
     <EditForm Model="form" OnValidSubmit="Run">
-        <Field Label="Keywords" For="search-q">
+        <Field Label="@L[ForumzStrings.Search.Keywords]" For="search-q">
             <InputText id="search-q" class="nf-input" @bind-Value="form.Keywords" />
         </Field>
         <div class="nf-form-actions">
-            <button type="submit" class="nf-button nf-button-primary">Search</button>
+            <button type="submit" class="nf-button nf-button-primary">@L[ForumzStrings.Common.Search]</button>
         </div>
     </EditForm>
 
     @if (loading)
     {
-        <p class="nf-muted">Searching…</p>
+        <p class="nf-muted">@L[ForumzStrings.Search.Searching]</p>
     }
     else if (error is not null)
     {
@@ -26,7 +26,7 @@
     }
     else if (model is not null)
     {
-        <TopicTable Topics="model.Topics" ShowForum="true" Relative="relative" EmptyTitle="Nothing matched" EmptyDescription="Try a different word." />
+        <TopicTable Topics="model.Topics" ShowForum="true" Relative="relative" EmptyTitle="@L[ForumzStrings.Topics.NothingMatched]" EmptyDescription="@L[ForumzStrings.Topics.TryDifferent]" />
         <Pager PageNumber="model.PageNumber" PageSize="model.PageSize" TotalCount="model.TotalCount" PageSizes="sizes" PageNumberChanged="Go" />
     }
 </div>

@@ -16,7 +16,8 @@ public sealed partial class ForumService(
     IRepository<ForumMember> members,
     IRepository<ForumPreference> preferences,
     IForumContentRenderer content,
-    TimeProvider time) : IForumService
+    TimeProvider time,
+    IStringLocalizer localizer) : IForumService
 {
     private string Tenant => string.IsNullOrWhiteSpace(tenants.TenantId) ? string.Empty : tenants.TenantId.Trim();
 
@@ -26,26 +27,26 @@ public sealed partial class ForumService(
 
     private Result RequireReader() => access.CanRead()
         ? Result.Success()
-        : Result.Forbidden("You do not have permission to read the forums.");
+        : Result.Forbidden(localizer[ForumzStrings.Errors.CantRead]);
 
     private Result RequireManager() => access.CanManage()
         ? Result.Success()
-        : Result.Forbidden("You do not have permission to manage the forums.");
+        : Result.Forbidden(localizer[ForumzStrings.Errors.CantManage]);
 
     private Result RequireModerator() => access.CanModerate()
         ? Result.Success()
-        : Result.Forbidden("You do not have permission to moderate.");
+        : Result.Forbidden(localizer[ForumzStrings.Errors.CantModerate]);
 
     private Result<string> RequireWriter()
     {
         if (!access.CanWrite())
         {
-            return Result<string>.Forbidden("Sign in to post.");
+            return Result<string>.Forbidden(localizer[ForumzStrings.Errors.SignInToPost]);
         }
 
         string? userId = users.GetCurrentUserId();
         return string.IsNullOrWhiteSpace(userId)
-            ? Result<string>.Forbidden("Sign in to post.")
+            ? Result<string>.Forbidden(localizer[ForumzStrings.Errors.SignInToPost])
             : Result<string>.Success(userId);
     }
 
@@ -63,14 +64,14 @@ public sealed partial class ForumService(
         return value.Length <= Constants.MaxLengths.IpAddress ? value : value[..Constants.MaxLengths.IpAddress];
     }
 
-    private static Result<string> RequiredText(string? value, string field, int max, string emptyMessage)
+    private Result<string> RequiredText(string? value, string field, int max, string emptyMessage)
     {
-        string text = value?.Trim() ?? string.Empty;
-        return text.Length == 0
+        string trimmed = value?.Trim() ?? string.Empty;
+        return trimmed.Length == 0
             ? Result<string>.Invalid(new ValidationError(field, emptyMessage))
-            : text.Length > max
-            ? Result<string>.Invalid(new ValidationError(field, $"Keep it to {max} characters."))
-            : Result<string>.Success(text);
+            : trimmed.Length > max
+            ? Result<string>.Invalid(new ValidationError(field, localizer[ForumzStrings.Errors.KeepItTo, max]))
+            : Result<string>.Success(trimmed);
     }
 
     private async Task<ForumPreference> PreferenceAsync(CancellationToken cancellationToken)
@@ -163,7 +164,7 @@ public sealed partial class ForumService(
 
         if (forum is null)
         {
-            return Result<(Forum, ForumGroup)>.NotFound("That forum was not found.");
+            return Result<(Forum, ForumGroup)>.NotFound(localizer[ForumzStrings.Errors.ForumMissing]);
         }
 
         var group = await groups.FindOneAsync(new SearchOptions<ForumGroup>
@@ -173,7 +174,7 @@ public sealed partial class ForumService(
         });
 
         return group is null
-            ? Result<(Forum, ForumGroup)>.NotFound("That forum was not found.")
+            ? Result<(Forum, ForumGroup)>.NotFound(localizer[ForumzStrings.Errors.ForumMissing])
             : Result<(Forum, ForumGroup)>.Success((forum, group));
     }
 
@@ -187,7 +188,7 @@ public sealed partial class ForumService(
 
         if (topic is null)
         {
-            return Result<(ForumTopic, Forum, ForumGroup)>.NotFound("That topic was not found.");
+            return Result<(ForumTopic, Forum, ForumGroup)>.NotFound(localizer[ForumzStrings.Errors.TopicMissing]);
         }
 
         var forum = await FindForumAsync(topic.ForumId, cancellationToken);

@@ -89,5 +89,6 @@ internal static class ForumHarness
             database.Repository<ForumMember>(),
             database.Repository<ForumPreference>(),
             new ForumContentRenderer(),
-            TimeProvider.System);
+            TimeProvider.System,
+            new Localize.LanguagePackLocalizer([]));
 }

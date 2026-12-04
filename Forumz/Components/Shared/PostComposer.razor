@@ -1,9 +1,9 @@
 <div class="fz-composer" @ref="root">
     @if (Capabilities.CanChooseFormat)
     {
-        <div class="nf-chip-row" role="group" aria-label="Editor">
-            <Chip Selected="@(Format == ContentFormat.Markdown)" OnClick="() => SwitchAsync(ContentFormat.Markdown)">Markdown</Chip>
-            <Chip Selected="@(Format == ContentFormat.Html)" OnClick="() => SwitchAsync(ContentFormat.Html)">Rich text</Chip>
+        <div class="nf-chip-row" role="group" aria-label="@L[ForumzStrings.Compose.Editor]">
+            <Chip Selected="@(Format == ContentFormat.Markdown)" OnClick="() => SwitchAsync(ContentFormat.Markdown)">@L[ForumzStrings.Compose.Markdown]</Chip>
+            <Chip Selected="@(Format == ContentFormat.Html)" OnClick="() => SwitchAsync(ContentFormat.Html)">@L[ForumzStrings.Compose.RichText]</Chip>
         </div>
     }
 
@@ -13,9 +13,9 @@
     }
     else
     {
-        <MarkdownEditor @ref="markdown" @key="generation" Value="@Text" ValueChanged="TextChanged" Rows="8" AriaLabel="@Label" Placeholder="Write your post. Markdown is welcome.">
+        <MarkdownEditor @ref="markdown" @key="generation" Value="@Text" ValueChanged="TextChanged" Rows="8" AriaLabel="@Label" Placeholder="@L[ForumzStrings.Compose.WritePost]">
             <ToolbarExtra>
-                <button type="button" class="nf-icon-button" title="Insert image" aria-label="Insert image" @onclick="ChooseImageAsync"><Icon Name="image" Size="16" /></button>
+                <button type="button" class="nf-icon-button" title="@L[ForumzStrings.Compose.InsertImage]" aria-label="@L[ForumzStrings.Compose.InsertImage]" @onclick="ChooseImageAsync"><Icon Name="image" Size="16" /></button>
                 @if (!Capabilities.HasFileManager)
                 {
                     <input @ref="imageFile" class="fz-file-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp" tabindex="-1" aria-hidden="true" @onchange="UploadLocalImageAsync" />

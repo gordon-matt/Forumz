@@ -5,21 +5,21 @@
 @inject ToastService Toasts
 @inject TimeProvider Clock
 
-<PageTitle>Subscriptions</PageTitle>
+<PageTitle>@L[ForumzStrings.Common.Subscriptions]</PageTitle>
 
 <div class="fz-page">
-    <ForumHeading Title="Subscriptions" Description="Forums and topics you follow." />
+    <ForumHeading Title="@L[ForumzStrings.Common.Subscriptions]" Description="@L[ForumzStrings.Subscriptions.Description]" />
     @if (loading)
     {
-        <p class="nf-muted">Loading…</p>
+        <p class="nf-muted">@L[ForumzStrings.Common.Loading]</p>
     }
     else if (error is not null)
     {
-        <EmptyState Icon="warning" Title="Subscriptions could not be loaded" Description="@error" />
+        <EmptyState Icon="warning" Title="@L[ForumzStrings.Subscriptions.CouldNotLoad]" Description="@error" />
     }
     else if (model is not null && model.Items.Count == 0)
     {
-        <EmptyState Icon="bookmark" Title="You are not following anything" Description="Subscribe from a forum or a topic." />
+        <EmptyState Icon="bookmark" Title="@L[ForumzStrings.Subscriptions.NotFollowing]" Description="@L[ForumzStrings.Subscriptions.SubscribeHint]" />
     }
     else if (model is not null)
     {
@@ -27,8 +27,8 @@
             <table class="nf-table">
                 <thead>
                     <tr>
-                        <th>Following</th>
-                        <th>Since</th>
+                        <th>@L[ForumzStrings.Subscriptions.Following]</th>
+                        <th>@L[ForumzStrings.Subscriptions.Since]</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -45,12 +45,12 @@
                                 else
                                 {
                                     <a href="@Urls.To($"forum/{item.ForumId}")">@item.ForumName</a>
-                                    <div class="nf-hint">Whole forum</div>
+                                    <div class="nf-hint">@L[ForumzStrings.Subscriptions.WholeForum]</div>
                                 }
                             </td>
-                            <td class="nf-cell-nowrap" title="@ForumTime.Exact(item.CreatedOnUtc)">@ForumTime.Format(item.CreatedOnUtc, true, Clock)</td>
+                            <td class="nf-cell-nowrap" title="@ForumTime.Exact(item.CreatedOnUtc)">@ForumTime.Format(item.CreatedOnUtc, true, Clock, L)</td>
                             <td class="nf-cell-actions">
-                                <button type="button" class="nf-button" @onclick="() => LeaveAsync(item.Id)">Unsubscribe</button>
+                                <button type="button" class="nf-button" @onclick="() => LeaveAsync(item.Id)">@L[ForumzStrings.Common.Unsubscribe]</button>
                             </td>
                         </tr>
                     }

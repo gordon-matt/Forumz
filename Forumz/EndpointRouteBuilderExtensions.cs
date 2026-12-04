@@ -3,11 +3,30 @@ using Heroicsoft.NetForge.Abstractions.Auth;
 using Heroicsoft.NetForge.Components;
 using Heroicsoft.NetForge.Results;
 using Heroicsoft.NetForge.WebAssets;
+using Localize.Components;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.StaticFiles;
 
 namespace Forumz;
+
+/// <summary>Selects the request culture for the forum.</summary>
+public static class ForumzApplicationBuilderExtensions
+{
+    extension(IApplicationBuilder app)
+    {
+        /// <summary>
+        /// Selects the request culture from the Localize cookie, then from the browser's Accept-Language header.
+        /// Call it once, before the endpoints run. A second call is ignored.
+        /// </summary>
+        /// <returns>The same application builder.</returns>
+        public IApplicationBuilder UseForumz()
+        {
+            app.UseLocalize();
+            return app;
+        }
+    }
+}
 
 /// <summary>Mounts the Blazor forum and its RSS feeds.</summary>
 public static class EndpointRouteBuilderExtensions
@@ -28,6 +47,7 @@ public static class EndpointRouteBuilderExtensions
         /// <returns>The route group, including the circuit and the feeds.</returns>
         public RouteGroupBuilder MapForumz()
         {
+            endpoints.MapLocalizeCulture();
             endpoints.MapEasyChatzApi().RequireAuthorization();
             endpoints.MapEasyChatzHub().RequireAuthorization();
             endpoints.MapEmbeddedContent(typeof(EndpointRouteBuilderExtensions).Assembly);
@@ -77,14 +97,14 @@ public static class EndpointRouteBuilderExtensions
 
         if (!request.HasFormContentType)
         {
-            return Results.BadRequest(new { detail = "Choose an image." });
+            return Results.BadRequest(new { detail = Message(request, ForumzStrings.Errors.ChooseImage) });
         }
 
         var form = await request.ReadFormAsync(cancellationToken);
         var file = form.Files.GetFile("photo");
         if (file is null || file.Length == 0)
         {
-            return Results.BadRequest(new { detail = "Choose an image." });
+            return Results.BadRequest(new { detail = Message(request, ForumzStrings.Errors.ChooseImage) });
         }
 
         await using var content = file.OpenReadStream();
@@ -114,19 +134,19 @@ public static class EndpointRouteBuilderExtensions
 
         if (!access.CanWrite())
         {
-            return Results.Json(new { detail = "You do not have permission to post." }, statusCode: StatusCodes.Status403Forbidden);
+            return Results.Json(new { detail = Message(request, ForumzStrings.Errors.CantPost) }, statusCode: StatusCodes.Status403Forbidden);
         }
 
         if (!request.HasFormContentType)
         {
-            return Results.BadRequest(new { detail = "Choose an image." });
+            return Results.BadRequest(new { detail = Message(request, ForumzStrings.Errors.ChooseImage) });
         }
 
         var form = await request.ReadFormAsync(cancellationToken);
         var file = form.Files.GetFile("image");
         if (file is null || file.Length == 0)
         {
-            return Results.BadRequest(new { detail = "Choose an image." });
+            return Results.BadRequest(new { detail = Message(request, ForumzStrings.Errors.ChooseImage) });
         }
 
         await using var content = file.OpenReadStream();
@@ -141,6 +161,9 @@ public static class EndpointRouteBuilderExtensions
             ? Results.Json(new { detail }, statusCode: StatusCodes.Status403Forbidden)
             : Results.BadRequest(new { detail });
     }
+
+    private static string Message(HttpRequest request, string key) =>
+        request.HttpContext.RequestServices.GetRequiredService<IStringLocalizer>()[key];
 
     private static async Task<IResult> FeedAsync(IForumService forums, HttpContext context, int? forumId, CancellationToken cancellationToken)
     {

@@ -6,35 +6,35 @@
 @inject ForumClientContext Client
 @inject ToastService Toasts
 
-<PageTitle>New topic</PageTitle>
+<PageTitle>@L[ForumzStrings.ForumPage.NewTopic]</PageTitle>
 
 <div class="fz-page">
-    <nav class="nf-breadcrumbs" aria-label="Breadcrumb">
-        <a href="@Urls.Home">Forums</a>
+    <nav class="nf-breadcrumbs" aria-label="@L[ForumzStrings.Common.Forums]">
+        <a href="@Urls.Home">@L[ForumzStrings.Common.Forums]</a>
         <span aria-hidden="true">/</span>
-        <a href="@Urls.To($"forum/{ForumId}")">Forum</a>
+        <a href="@Urls.To($"forum/{ForumId}")">@L[ForumzStrings.Common.Forum]</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">New topic</span>
+        <span aria-current="page">@L[ForumzStrings.ForumPage.NewTopic]</span>
     </nav>
-    <ForumHeading Title="New topic" Description="The first post is the topic. You can reply to it afterwards." />
+    <ForumHeading Title="@L[ForumzStrings.ForumPage.NewTopic]" Description="@L[ForumzStrings.Compose.NewTopicDescription]" />
     <EditForm Model="form" OnValidSubmit="SaveAsync">
-        <Field Label="Subject" For="topic-subject">
+        <Field Label="@L[ForumzStrings.Common.Subject]" For="topic-subject">
             <InputText id="topic-subject" class="nf-input" @bind-Value="form.Subject" />
         </Field>
         @if (Access.CanModerate())
         {
-            <Field Label="Type" For="topic-type">
+            <Field Label="@L[ForumzStrings.Common.Type]" For="topic-type">
                 <InputSelect id="topic-type" class="nf-input" @bind-Value="form.TopicType">
-                    <option value="@ForumTopicType.Normal">Normal</option>
-                    <option value="@ForumTopicType.Sticky">Sticky</option>
-                    <option value="@ForumTopicType.Announcement">Announcement</option>
+                    <option value="@ForumTopicType.Normal">@L[ForumzStrings.Topics.Normal]</option>
+                    <option value="@ForumTopicType.Sticky">@L[ForumzStrings.Topics.Sticky]</option>
+                    <option value="@ForumTopicType.Announcement">@L[ForumzStrings.Topics.Announcement]</option>
                 </InputSelect>
             </Field>
         }
-        <PostComposer @bind-Text="form.Text" @bind-Format="form.Format" Label="Post" />
+        <PostComposer @bind-Text="form.Text" @bind-Format="form.Format" Label="@L[ForumzStrings.Common.Post]" />
         <div class="nf-form-actions">
-            <a class="nf-button" href="@Urls.To($"forum/{ForumId}")">Cancel</a>
-            <button type="submit" class="nf-button nf-button-primary" disabled="@saving">Post topic</button>
+            <a class="nf-button" href="@Urls.To($"forum/{ForumId}")">@L[ForumzStrings.Common.Cancel]</a>
+            <button type="submit" class="nf-button nf-button-primary" disabled="@saving">@L[ForumzStrings.Compose.PostTopic]</button>
         </div>
     </EditForm>
 </div>
@@ -62,7 +62,7 @@
             return;
         }
 
-        Toasts.Success("Topic posted.");
+        Toasts.Success(L[ForumzStrings.Compose.TopicPosted]);
         Navigation.NavigateTo(Urls.To($"topic/{result.Value}"));
     }
 

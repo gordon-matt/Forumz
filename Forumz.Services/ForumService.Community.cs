@@ -24,7 +24,7 @@ public sealed partial class ForumService
         var preference = await PreferenceAsync(cancellationToken);
         if (!CanSubscribe(preference))
         {
-            return Result.Forbidden("Subscriptions are turned off.");
+            return Result.Forbidden(localizer[ForumzStrings.Errors.SubscriptionsOff]);
         }
 
         if (topicId == 0)
@@ -73,7 +73,7 @@ public sealed partial class ForumService
 
         if (subscription is null || !string.Equals(subscription.UserId, writer.Value, StringComparison.Ordinal))
         {
-            return Result.NotFound("That subscription was not found.");
+            return Result.NotFound(localizer[ForumzStrings.Errors.SubscriptionMissing]);
         }
 
         await subscriptions.DeleteAsync(subscription, Token(cancellationToken));

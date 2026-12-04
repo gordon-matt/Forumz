@@ -16,6 +16,7 @@
 		<PackageReference Include="Markdig" />
 		<PackageReference Include="Heroicsoft.NetForge.Abstractions" />
 		<PackageReference Include="Heroicsoft.NetForge.Results" />
+		<PackageReference Include="Localize.Core" />
 	</ItemGroup>
 
 	<ItemGroup>

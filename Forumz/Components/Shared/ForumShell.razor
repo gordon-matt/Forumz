@@ -13,7 +13,7 @@
           NavigationPlacement="ForgeNavigationPlacement.Topbar"
           Sections="sections"
           ShowSearch="true"
-          SearchPlaceholder="Search topics"
+          SearchPlaceholder="@L[ForumzStrings.Nav.SearchTopics]"
           OnSearch="Search"
           ShowThemePicker="true"
           ShowUserMenu="false"
@@ -29,14 +29,14 @@
         }
         @if (!string.IsNullOrWhiteSpace(Options.Value.HomePath))
         {
-            <a class="nf-icon-button" href="@Options.Value.HomePath" title="Back to the site" data-enhance-nav="false">
+            <a class="nf-icon-button" href="@Options.Value.HomePath" title="@L[ForumzStrings.Nav.BackToSite]" data-enhance-nav="false">
                 <Icon Name="arrow-left" />
             </a>
         }
         @if (!string.IsNullOrWhiteSpace(Options.Value.LogoutPath))
         {
             <form method="post" action="@Options.Value.LogoutPath" data-enhance="false">
-                <button type="submit" class="nf-icon-button" title="Sign out">
+                <button type="submit" class="nf-icon-button" title="@L[ForumzStrings.Common.SignOut]">
                     <Icon Name="logout" />
                 </button>
             </form>
@@ -62,17 +62,17 @@
         account = Users.IsAuthenticated() ? Users.GetCurrentUserName() : null;
         var items = new List<ForgeNavItem>
         {
-            new() { Title = "Forums", Href = "./", Icon = "chat", MatchAll = true },
-            new() { Title = "Active", Href = "active", Icon = "clock" },
-            new() { Title = "Search", Href = "search", Icon = "search" },
+            new() { Title = L[ForumzStrings.Common.Forums], Href = "./", Icon = "chat", MatchAll = true },
+            new() { Title = L[ForumzStrings.Common.Active], Href = "active", Icon = "clock" },
+            new() { Title = L[ForumzStrings.Common.Search], Href = "search", Icon = "search" },
         };
 
         if (Users.IsAuthenticated())
         {
-            items.Add(new ForgeNavItem { Title = "Subscriptions", Href = "subscriptions", Icon = "bookmark" });
+            items.Add(new ForgeNavItem { Title = L[ForumzStrings.Common.Subscriptions], Href = "subscriptions", Icon = "bookmark" });
             items.Add(new ForgeNavItem
             {
-                Title = "Messages",
+                Title = L[ForumzStrings.Common.Messages],
                 Href = "messages",
                 Icon = "inbox",
                 BadgeComponent = typeof(ChatUnreadBadge),

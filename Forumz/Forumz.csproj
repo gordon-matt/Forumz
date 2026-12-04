@@ -14,6 +14,7 @@
 		<PackageReference Include="EasyChatz.AspNetCore" />
 		<PackageReference Include="EasyChatz.Components" />
 		<PackageReference Include="Heroicsoft.NetForge.Components" />
+		<PackageReference Include="Localize.Components" />
 		<PackageReference Include="Heroicsoft.NetForge.WebAssets" />
 		<PackageReference Include="Pickstack" />
 	</ItemGroup>

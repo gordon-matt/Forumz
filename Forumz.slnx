@@ -6,14 +6,18 @@
     <Project Path="Forumz.Data.Sqlite/Forumz.Data.Sqlite.csproj" />
     <Project Path="Forumz.Data/Forumz.Data.csproj" />
   </Folder>
-  <Folder Name="/Solution Items/">
+  <Folder Name="/_Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
     <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="NuGet-Push.ps1" />
     <File Path="README.md" />
   </Folder>
   <Project Path="Forumz.Core/Forumz.Core.csproj" />
   <Project Path="Forumz.Models/Forumz.Models.csproj" />
-  <Project Path="Forumz.Services/Forumz.Services.csproj" />
-  <Project Path="Forumz/Forumz.csproj" />
   <Project Path="Forumz.Sample/Forumz.Sample.csproj" />
+  <Project Path="Forumz.Services/Forumz.Services.csproj" />
   <Project Path="Forumz.Tests/Forumz.Tests.csproj" />
+  <Project Path="Forumz/Forumz.csproj" />
 </Solution>

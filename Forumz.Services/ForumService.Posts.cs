@@ -13,7 +13,7 @@ public sealed partial class ForumService
 
         if (request is null)
         {
-            return Result<int>.Invalid(new ValidationError(nameof(request), "A topic is required."));
+            return Result<int>.Invalid(new ValidationError(nameof(request), localizer[ForumzStrings.Errors.NeedTopic]));
         }
 
         var found = await FindForumAsync(request.ForumId, cancellationToken);
@@ -23,13 +23,13 @@ public sealed partial class ForumService
         }
 
         var preference = await PreferenceAsync(cancellationToken);
-        var subject = RequiredText(request.Subject, nameof(request.Subject), preference.SubjectMaxLength, "Give the topic a subject.");
+        var subject = RequiredText(request.Subject, nameof(request.Subject), preference.SubjectMaxLength, localizer[ForumzStrings.Errors.NeedSubject]);
         if (!subject.IsSuccess)
         {
             return subject.To<int>();
         }
 
-        var text = RequiredText(request.Text, nameof(request.Text), preference.PostMaxLength, "Write the first post.");
+        var text = RequiredText(request.Text, nameof(request.Text), preference.PostMaxLength, localizer[ForumzStrings.Errors.NeedFirstPost]);
         if (!text.IsSuccess)
         {
             return text.To<int>();
@@ -92,7 +92,7 @@ public sealed partial class ForumService
 
         if (request is null)
         {
-            return Result<int>.Invalid(new ValidationError(nameof(request), "A reply is required."));
+            return Result<int>.Invalid(new ValidationError(nameof(request), localizer[ForumzStrings.Errors.NeedReply]));
         }
 
         var found = await FindTopicAsync(request.TopicId, cancellationToken);
@@ -102,7 +102,7 @@ public sealed partial class ForumService
         }
 
         var preference = await PreferenceAsync(cancellationToken);
-        var text = RequiredText(request.Text, nameof(request.Text), preference.PostMaxLength, "Write a reply.");
+        var text = RequiredText(request.Text, nameof(request.Text), preference.PostMaxLength, localizer[ForumzStrings.Errors.NeedReplyText]);
         if (!text.IsSuccess)
         {
             return text.To<int>();
@@ -148,13 +148,13 @@ public sealed partial class ForumService
     {
         if (request is null)
         {
-            return Result.Invalid(new ValidationError(nameof(request), "A post is required."));
+            return Result.Invalid(new ValidationError(nameof(request), localizer[ForumzStrings.Errors.NeedPost]));
         }
 
         var post = await posts.FindOneAsync(request.PostId);
         if (post is null)
         {
-            return Result.NotFound("That post was not found.");
+            return Result.NotFound(localizer[ForumzStrings.Errors.PostMissing]);
         }
 
         var found = await FindTopicAsync(post.TopicId, cancellationToken);
@@ -166,10 +166,10 @@ public sealed partial class ForumService
         var preference = await PreferenceAsync(cancellationToken);
         if (!CanEdit(post, preference))
         {
-            return Result.Forbidden("You cannot edit that post.");
+            return Result.Forbidden(localizer[ForumzStrings.Errors.CantEditPost]);
         }
 
-        var text = RequiredText(request.Text, nameof(request.Text), preference.PostMaxLength, "Write something.");
+        var text = RequiredText(request.Text, nameof(request.Text), preference.PostMaxLength, localizer[ForumzStrings.Errors.NeedText]);
         if (!text.IsSuccess)
         {
             return text.ToVoid();
@@ -189,7 +189,7 @@ public sealed partial class ForumService
         var post = await posts.FindOneAsync(postId);
         if (post is null)
         {
-            return Result.NotFound("That post was not found.");
+            return Result.NotFound(localizer[ForumzStrings.Errors.PostMissing]);
         }
 
         var found = await FindTopicAsync(post.TopicId, cancellationToken);
@@ -201,7 +201,7 @@ public sealed partial class ForumService
         var preference = await PreferenceAsync(cancellationToken);
         if (!CanDelete(post, preference))
         {
-            return Result.Forbidden("You cannot delete that post.");
+            return Result.Forbidden(localizer[ForumzStrings.Errors.CantDeletePost]);
         }
 
         var (topic, forum, _) = found.Value;
@@ -252,12 +252,12 @@ public sealed partial class ForumService
 
         if (opening is not null && !CanDelete(opening, preference) && !access.CanModerate())
         {
-            return Result.Forbidden("You cannot delete that topic.");
+            return Result.Forbidden(localizer[ForumzStrings.Errors.CantDeleteTopic]);
         }
 
         if (opening is null && !access.CanModerate())
         {
-            return Result.Forbidden("You cannot delete that topic.");
+            return Result.Forbidden(localizer[ForumzStrings.Errors.CantDeleteTopic]);
         }
 
         var authored = await posts.FindAsync(new SearchOptions<ForumPost>
@@ -338,7 +338,7 @@ public sealed partial class ForumService
 
         if (!Enum.IsDefined(topicType))
         {
-            return Result.Invalid(new ValidationError(nameof(topicType), "Choose a topic type."));
+            return Result.Invalid(new ValidationError(nameof(topicType), localizer[ForumzStrings.Errors.NeedTopicType]));
         }
 
         var found = await FindTopicAsync(topicId, cancellationToken);

@@ -77,7 +77,8 @@ public sealed class DefaultProfileProviderTests : IDisposable
             new TestWebRoot(root),
             new TestUser { UserId = "user-1" },
             new TestTenant(),
-            NullLogger<DefaultProfileProvider>.Instance);
+            NullLogger<DefaultProfileProvider>.Instance,
+            new Localize.LanguagePackLocalizer([]));
 
     private sealed class TestWebRoot(string path) : IWebHostEnvironment
     {

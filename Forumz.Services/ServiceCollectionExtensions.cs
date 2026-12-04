@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Localize;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -13,6 +14,7 @@ public static class ServiceCollectionExtensions
         /// <summary>
         /// Registers the forum services and applies migrations at startup. Pair it with
         /// <c>AddForumzSqlite</c>, <c>AddForumzSqlServer</c>, <c>AddForumzNpgsql</c> or <c>AddForumzMySql</c>.
+        /// Language packs are registered with <c>AddLocalize(isLibrary: true)</c>. A host that calls <c>AddLocalize()</c> replaces the localizer and can override keys that start with <c>Forumz/</c>.
         /// A host that already registered <see cref="IUserContextService"/>, <see cref="IForumAccess"/>,
         /// <see cref="IForumTenantScope"/>, or <see cref="IProfileProvider"/> keeps its own.
         /// Register <see cref="IProfileProvider"/> after this method to replace <see cref="DefaultProfileProvider"/>.
@@ -21,6 +23,7 @@ public static class ServiceCollectionExtensions
         /// <returns>The same collection.</returns>
         public IServiceCollection AddForumzServices(Action<ForumzOptions>? configure = null)
         {
+            services.AddLocalize(isLibrary: true);
             services.AddOptions<ForumzOptions>()
                 .Configure(options => configure?.Invoke(options))
                 .PostConfigure(options => options.BasePath = NormalizeBasePath(options.BasePath));

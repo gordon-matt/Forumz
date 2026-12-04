@@ -12,21 +12,21 @@
 @inject IUserContextService Users
 @inject IForumContentRenderer Content
 
-<PageTitle>@(model?.Subject ?? "Topic")</PageTitle>
+<PageTitle>@(model?.Subject ?? L[ForumzStrings.Common.Topic])</PageTitle>
 
 <div class="fz-page">
     @if (loading)
     {
-        <p class="nf-muted">Loading…</p>
+        <p class="nf-muted">@L[ForumzStrings.Common.Loading]</p>
     }
     else if (error is not null)
     {
-        <EmptyState Icon="warning" Title="This topic could not be opened" Description="@error" />
+        <EmptyState Icon="warning" Title="@L[ForumzStrings.TopicPage.CouldNotOpen]" Description="@error" />
     }
     else if (model is not null)
     {
-        <nav class="nf-breadcrumbs" aria-label="Breadcrumb">
-            <a href="@Urls.Home">Forums</a>
+        <nav class="nf-breadcrumbs" aria-label="@L[ForumzStrings.Common.Forums]">
+            <a href="@Urls.Home">@L[ForumzStrings.Common.Forums]</a>
             <span aria-hidden="true">/</span>
             <span>@model.GroupName</span>
             <span aria-hidden="true">/</span>
@@ -34,20 +34,20 @@
             <span aria-hidden="true">/</span>
             <span aria-current="page">@model.Subject</span>
         </nav>
-        <ForumHeading Title="@model.Subject" Description="@($"{model.Views} views")">
+        <ForumHeading Title="@model.Subject" Description="@L[ForumzStrings.Topics.Views, model.Views]">
             <Actions>
                 @if (model.TopicType != ForumTopicType.Normal)
                 {
-                    <span class="nf-badge nf-badge-accent">@model.TopicType</span>
+                    <span class="nf-badge nf-badge-accent">@(model.TopicType == ForumTopicType.Sticky ? L[ForumzStrings.Topics.Sticky] : L[ForumzStrings.Topics.Announcement])</span>
                 }
                 @if (model.CanSubscribe)
                 {
-                    <button type="button" class="nf-button" @onclick="ToggleSubscriptionAsync">@(model.IsSubscribed ? "Unsubscribe" : "Subscribe")</button>
+                    <button type="button" class="nf-button" @onclick="ToggleSubscriptionAsync">@(model.IsSubscribed ? L[ForumzStrings.Common.Unsubscribe] : L[ForumzStrings.Common.Subscribe])</button>
                 }
                 @if (model.CanModerate)
                 {
-                    <button type="button" class="nf-button" @onclick="OpenMove">Move</button>
-                    <button type="button" class="nf-button nf-button-danger" @onclick="DeleteTopicAsync">Delete</button>
+                    <button type="button" class="nf-button" @onclick="OpenMove">@L[ForumzStrings.Common.Move]</button>
+                    <button type="button" class="nf-button nf-button-danger" @onclick="DeleteTopicAsync">@L[ForumzStrings.Common.Delete]</button>
                 }
             </Actions>
         </ForumHeading>
@@ -69,14 +69,14 @@
                         </span>
                         @if (CanMessage(post))
                         {
-                            <a class="nf-icon-button" href="@Urls.To($"messages?withUser={Uri.EscapeDataString(post.AuthorUserId)}")" title="Send message" aria-label="Send message">
+                            <a class="nf-icon-button" href="@Urls.To($"messages?withUser={Uri.EscapeDataString(post.AuthorUserId)}")" title="@L[ForumzStrings.TopicPage.SendMessage]" aria-label="@L[ForumzStrings.TopicPage.SendMessage]">
                                 <Icon Name="mail" />
                             </a>
                         }
                     </div>
                     <div>
                         <span class="fz-user-name">@post.AuthorName</span>
-                        <div class="fz-sub">@post.AuthorPostCount posts</div>
+                        <div class="fz-sub">@L[ForumzStrings.Profile.Posts, post.AuthorPostCount]</div>
                     </div>
                 </header>
                 <div class="fz-post-main">
@@ -89,10 +89,10 @@
                     </div>
                     <footer class="fz-post-foot">
                         <span title="@ForumTime.Exact(post.CreatedOnUtc)">
-                            @ForumTime.Format(post.CreatedOnUtc, relative, Clock)
+                            @ForumTime.Format(post.CreatedOnUtc, relative, Clock, L)
                             @if (post.UpdatedOnUtc > post.CreatedOnUtc.AddSeconds(1))
                             {
-                                <span> · edited</span>
+                                <span> · @L[ForumzStrings.TopicPage.Edited]</span>
                             }
                         </span>
                         @if (model.CanReply || post.CanEdit || post.CanDelete)
@@ -100,15 +100,15 @@
                             <span class="fz-actions">
                                 @if (model.CanReply)
                                 {
-                                    <button type="button" class="nf-button" @onclick="() => QuoteAsync(post)" disabled="@saving">Quote</button>
+                                    <button type="button" class="nf-button" @onclick="() => QuoteAsync(post)" disabled="@saving">@L[ForumzStrings.Common.Quote]</button>
                                 }
                                 @if (post.CanEdit)
                                 {
-                                    <button type="button" class="nf-button" @onclick="() => Edit(post)">Edit</button>
+                                    <button type="button" class="nf-button" @onclick="() => Edit(post)">@L[ForumzStrings.Common.Edit]</button>
                                 }
                                 @if (post.CanDelete)
                                 {
-                                    <button type="button" class="nf-button nf-button-danger" @onclick="() => DeletePostAsync(post)">Delete</button>
+                                    <button type="button" class="nf-button nf-button-danger" @onclick="() => DeletePostAsync(post)">@L[ForumzStrings.Common.Delete]</button>
                                 }
                             </span>
                         }
@@ -122,11 +122,11 @@
         @if (model.CanReply)
         {
             <section class="fz-board">
-                <h2 class="fz-board-title">Reply</h2>
+                <h2 class="fz-board-title">@L[ForumzStrings.TopicPage.ReplyHeading]</h2>
                 <EditForm Model="reply" OnValidSubmit="ReplyAsync" class="fz-compose">
-                    <PostComposer @ref="composer" @bind-Text="reply.Text" @bind-Format="reply.Format" Label="Reply" />
+                    <PostComposer @ref="composer" @bind-Text="reply.Text" @bind-Format="reply.Format" Label="@L[ForumzStrings.Common.Reply]" />
                     <div class="nf-form-actions">
-                        <button type="submit" class="nf-button nf-button-primary" disabled="@saving">Post reply</button>
+                        <button type="submit" class="nf-button nf-button-primary" disabled="@saving">@L[ForumzStrings.TopicPage.PostReply]</button>
                     </div>
                 </EditForm>
             </section>
@@ -134,19 +134,19 @@
     }
 </div>
 
-<Drawer Open="editing is not null" Scrim="true" Title="Edit post" Width="min(640px, 100vw)" OnClose="CloseEdit">
+<Drawer Open="editing is not null" Scrim="true" Title="@L[ForumzStrings.TopicPage.EditPost]" Width="min(640px, 100vw)" OnClose="CloseEdit">
     <ChildContent>
-        <PostComposer @bind-Text="editText" @bind-Format="editFormat" Label="Post" />
+        <PostComposer @bind-Text="editText" @bind-Format="editFormat" Label="@L[ForumzStrings.Common.Post]" />
     </ChildContent>
     <Footer>
-        <button type="button" class="nf-button" @onclick="CloseEdit">Cancel</button>
-        <button type="button" class="nf-button nf-button-primary" @onclick="SaveEditAsync" disabled="@saving">Save</button>
+        <button type="button" class="nf-button" @onclick="CloseEdit">@L[ForumzStrings.Common.Cancel]</button>
+        <button type="button" class="nf-button nf-button-primary" @onclick="SaveEditAsync" disabled="@saving">@L[ForumzStrings.Common.Save]</button>
     </Footer>
 </Drawer>
 
-<Drawer Open="moving" Scrim="true" Title="Move topic" Width="min(480px, 100vw)" OnClose="() => moving = false">
+<Drawer Open="moving" Scrim="true" Title="@L[ForumzStrings.TopicPage.MoveTopic]" Width="min(480px, 100vw)" OnClose="() => moving = false">
     <ChildContent>
-        <Field Label="Forum" For="move-forum">
+        <Field Label="@L[ForumzStrings.Common.Forum]" For="move-forum">
             <InputSelect id="move-forum" class="nf-input" @bind-Value="destinationForumId">
                 @foreach (var choice in choices)
                 {
@@ -156,8 +156,8 @@
         </Field>
     </ChildContent>
     <Footer>
-        <button type="button" class="nf-button" @onclick="() => moving = false">Cancel</button>
-        <button type="button" class="nf-button nf-button-primary" @onclick="MoveAsync">Move</button>
+        <button type="button" class="nf-button" @onclick="() => moving = false">@L[ForumzStrings.Common.Cancel]</button>
+        <button type="button" class="nf-button nf-button-primary" @onclick="MoveAsync">@L[ForumzStrings.Common.Move]</button>
     </Footer>
 </Drawer>
 
@@ -256,7 +256,7 @@
 
         reply.Text = string.Empty;
         reply.Format = ContentFormat.Markdown;
-        Toasts.Success("Reply posted.");
+        Toasts.Success(L[ForumzStrings.TopicPage.ReplyPosted]);
         await LoadAsync(true);
     }
 
@@ -302,13 +302,13 @@
         }
 
         editing = null;
-        Toasts.Success("Post updated.");
+        Toasts.Success(L[ForumzStrings.TopicPage.PostUpdated]);
         await LoadAsync(true);
     }
 
     private async Task DeletePostAsync(PostModel post)
     {
-        bool confirmed = await Dialogs.ConfirmAsync("Delete this post?", "This cannot be undone.", "Delete", isDestructive: true);
+        bool confirmed = await Dialogs.ConfirmAsync(L[ForumzStrings.TopicPage.DeletePostTitle], L[ForumzStrings.TopicPage.DeletePostBody], L[ForumzStrings.Common.Delete], isDestructive: true);
         if (!confirmed)
         {
             return;
@@ -321,7 +321,7 @@
             return;
         }
 
-        Toasts.Success("Post deleted.");
+        Toasts.Success(L[ForumzStrings.TopicPage.PostDeleted]);
         var stillThere = await Forums.GetTopicAsync(TopicId, 1, countView: false);
         if (!stillThere.IsSuccess)
         {
@@ -339,7 +339,7 @@
             return;
         }
 
-        bool confirmed = await Dialogs.ConfirmAsync("Delete this topic?", "The topic and every reply will be removed.", "Delete", isDestructive: true);
+        bool confirmed = await Dialogs.ConfirmAsync(L[ForumzStrings.TopicPage.DeleteTopicTitle], L[ForumzStrings.TopicPage.DeleteTopicBody], L[ForumzStrings.Common.Delete], isDestructive: true);
         if (!confirmed)
         {
             return;
@@ -353,7 +353,7 @@
             return;
         }
 
-        Toasts.Success("Topic deleted.");
+        Toasts.Success(L[ForumzStrings.TopicPage.TopicDeleted]);
         Navigation.NavigateTo(Urls.To($"forum/{forumId}"));
     }
 
@@ -400,7 +400,7 @@
         }
 
         moving = false;
-        Toasts.Success("Topic moved.");
+        Toasts.Success(L[ForumzStrings.TopicPage.TopicMoved]);
         await LoadAsync(true);
     }
 

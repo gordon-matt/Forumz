@@ -3,21 +3,21 @@
 @inject ForumUrls Urls
 @inject NavigationManager Navigation
 
-<PageTitle>Active discussions</PageTitle>
+<PageTitle>@L[ForumzStrings.Active.Title]</PageTitle>
 
 <div class="fz-page">
-    <ForumHeading Title="Active discussions" Description="Topics with the newest replies." />
+    <ForumHeading Title="@L[ForumzStrings.Active.Title]" Description="@L[ForumzStrings.Active.Description]" />
     @if (loading)
     {
-        <p class="nf-muted">Loading…</p>
+        <p class="nf-muted">@L[ForumzStrings.Common.Loading]</p>
     }
     else if (error is not null)
     {
-        <EmptyState Icon="warning" Title="Active discussions could not be loaded" Description="@error" />
+        <EmptyState Icon="warning" Title="@L[ForumzStrings.Active.CouldNotLoad]" Description="@error" />
     }
     else if (model is not null)
     {
-        <TopicTable Topics="model.Topics" ShowForum="true" Relative="relative" EmptyTitle="Nothing has been posted" EmptyDescription="Topics show up here after the first post." />
+        <TopicTable Topics="model.Topics" ShowForum="true" Relative="relative" EmptyTitle="@L[ForumzStrings.Topics.NothingPosted]" EmptyDescription="@L[ForumzStrings.Topics.AfterFirst]" />
         <Pager PageNumber="model.PageNumber" PageSize="model.PageSize" TotalCount="model.TotalCount" PageSizes="sizes" PageNumberChanged="Go" />
     }
 </div>

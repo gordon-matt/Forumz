@@ -5,34 +5,34 @@
 @inject DialogService Dialogs
 @inject TimeProvider Clock
 
-<PageTitle>Forums</PageTitle>
+<PageTitle>@L[ForumzStrings.Common.Forums]</PageTitle>
 
 <div class="fz-page">
-    <ForumHeading Title="Forums" Description="Groups, forums, and the latest reply in each.">
+    <ForumHeading Title="@L[ForumzStrings.Common.Forums]" Description="@L[ForumzStrings.Home.Intro]">
         <Actions>
             @if (feedsEnabled)
             {
-                <a class="nf-button" href="@Urls.To("feed")" data-enhance-nav="false">RSS</a>
+                <a class="nf-button" href="@Urls.To("feed")" data-enhance-nav="false">@L[ForumzStrings.Common.RSS]</a>
             }
             @if (model?.CanManage == true)
             {
-                <button type="button" class="nf-button" @onclick="EditSettings">Settings</button>
-                <button type="button" class="nf-button nf-button-primary" @onclick="NewGroup">New group</button>
+                <button type="button" class="nf-button" @onclick="EditSettings">@L[ForumzStrings.Common.Settings]</button>
+                <button type="button" class="nf-button nf-button-primary" @onclick="NewGroup">@L[ForumzStrings.Home.NewGroup]</button>
             }
         </Actions>
     </ForumHeading>
 
     @if (loading)
     {
-        <p class="nf-muted">Loading…</p>
+        <p class="nf-muted">@L[ForumzStrings.Common.Loading]</p>
     }
     else if (error is not null)
     {
-        <EmptyState Icon="warning" Title="The forums could not be loaded" Description="@error" />
+        <EmptyState Icon="warning" Title="@L[ForumzStrings.Home.CouldNotLoad]" Description="@error" />
     }
     else if (model!.Groups.Count == 0)
     {
-        <EmptyState Icon="chat" Title="No forums yet" Description="@(model.CanManage ? "Add a group, then add a forum inside it." : "An administrator can add the first group.")" />
+        <EmptyState Icon="chat" Title="@L[ForumzStrings.Home.NoForumsYet]" Description="@(model.CanManage ? L[ForumzStrings.Home.AddGroupThenForum] : L[ForumzStrings.Home.AdminCanAddFirst])" />
     }
     else
     {
@@ -45,24 +45,24 @@
                     @if (editable is not null)
                     {
                         <div class="fz-actions">
-                            <button type="button" class="nf-button nf-button-sm" @onclick="() => EditGroup(editable)">Edit</button>
-                            <button type="button" class="nf-button nf-button-sm" @onclick="() => NewForum(editable)">Add forum</button>
-                            <button type="button" class="nf-button nf-button-sm nf-button-danger" @onclick="() => DeleteGroupAsync(editable)">Delete</button>
+                            <button type="button" class="nf-button nf-button-sm" @onclick="() => EditGroup(editable)">@L[ForumzStrings.Common.Edit]</button>
+                            <button type="button" class="nf-button nf-button-sm" @onclick="() => NewForum(editable)">@L[ForumzStrings.Home.AddForum]</button>
+                            <button type="button" class="nf-button nf-button-sm nf-button-danger" @onclick="() => DeleteGroupAsync(editable)">@L[ForumzStrings.Common.Delete]</button>
                         </div>
                     }
                 </div>
                 @if (group.Forums.Count == 0)
                 {
-                    <p class="fz-empty">No forums in this group.</p>
+                    <p class="fz-empty">@L[ForumzStrings.Home.NoForumsInGroup]</p>
                 }
                 else
                 {
                     <table>
                         <thead>
                             <tr>
-                                <th scope="col">Forum</th>
-                                <th class="fz-count" scope="col">Activity</th>
-                                <th class="fz-latest" scope="col">Last post</th>
+                                <th scope="col">@L[ForumzStrings.Common.Forum]</th>
+                                <th class="fz-count" scope="col">@L[ForumzStrings.Home.Activity]</th>
+                                <th class="fz-latest" scope="col">@L[ForumzStrings.Home.LastPost]</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -83,25 +83,25 @@
                                             @if (forumEdit is not null)
                                             {
                                                 <div class="fz-actions fz-row-actions">
-                                                    <button type="button" class="nf-button nf-button-sm" @onclick="() => EditForum(forumEdit)">Edit</button>
-                                                    <button type="button" class="nf-button nf-button-sm nf-button-danger" @onclick="() => DeleteForumAsync(forumEdit)">Delete</button>
+                                                    <button type="button" class="nf-button nf-button-sm" @onclick="() => EditForum(forumEdit)">@L[ForumzStrings.Common.Edit]</button>
+                                                    <button type="button" class="nf-button nf-button-sm nf-button-danger" @onclick="() => DeleteForumAsync(forumEdit)">@L[ForumzStrings.Common.Delete]</button>
                                                 </div>
                                             }
                                         </div>
                                     </td>
                                     <td class="fz-count">
-                                        <span><b>@forum.TopicCount</b> topics</span>
-                                        <span><b>@forum.PostCount</b> posts</span>
+                                        <span>@L[ForumzStrings.Home.Topics, forum.TopicCount]</span>
+                                        <span>@L[ForumzStrings.Home.Posts, forum.PostCount]</span>
                                     </td>
                                     <td class="fz-latest">
                                         @if (forum.LastPostTime is DateTime whenUtc && forum.LastTopicId is int topicId)
                                         {
-                                            <a href="@Urls.To($"topic/{topicId}")" title="@ForumTime.Exact(whenUtc)">@ForumTime.Format(whenUtc, relative, Clock)</a>
+                                            <a href="@Urls.To($"topic/{topicId}")" title="@ForumTime.Exact(whenUtc)">@ForumTime.Format(whenUtc, relative, Clock, L)</a>
                                             <div class="fz-sub">@forum.LastAuthorName</div>
                                         }
                                         else
                                         {
-                                            <span class="nf-muted">No posts</span>
+                                            <span class="nf-muted">@L[ForumzStrings.Home.NoPosts]</span>
                                         }
                                     </td>
                                 </tr>
@@ -114,25 +114,25 @@
     }
 </div>
 
-<Drawer Open="groupOpen" Scrim="true" Title="@(groupForm.Id is null ? "New group" : "Edit group")" Width="min(480px, 100vw)" OnClose="() => groupOpen = false">
+<Drawer Open="groupOpen" Scrim="true" Title="@(groupForm.Id is null ? L[ForumzStrings.Home.NewGroup] : L[ForumzStrings.Home.EditGroup])" Width="min(480px, 100vw)" OnClose="() => groupOpen = false">
     <ChildContent>
-        <Field Label="Name" For="group-name">
+        <Field Label="@L[ForumzStrings.Common.Name]" For="group-name">
             <InputText id="group-name" class="nf-input" @bind-Value="groupForm.Name" />
         </Field>
-        <Field Label="Order" For="group-order">
+        <Field Label="@L[ForumzStrings.Common.Order]" For="group-order">
             <InputNumber id="group-order" class="nf-input" @bind-Value="groupForm.DisplayOrder" />
-            <span class="nf-hint">Lower numbers are listed first.</span>
+            <span class="nf-hint">@L[ForumzStrings.Home.LowerFirst]</span>
         </Field>
     </ChildContent>
     <Footer>
-        <button type="button" class="nf-button" @onclick="() => groupOpen = false">Cancel</button>
-        <button type="button" class="nf-button nf-button-primary" @onclick="SaveGroupAsync">Save</button>
+        <button type="button" class="nf-button" @onclick="() => groupOpen = false">@L[ForumzStrings.Common.Cancel]</button>
+        <button type="button" class="nf-button nf-button-primary" @onclick="SaveGroupAsync">@L[ForumzStrings.Common.Save]</button>
     </Footer>
 </Drawer>
 
-<Drawer Open="forumOpen" Scrim="true" Title="@(forumForm.Id is null ? "New forum" : "Edit forum")" Width="min(560px, 100vw)" OnClose="() => forumOpen = false">
+<Drawer Open="forumOpen" Scrim="true" Title="@(forumForm.Id is null ? L[ForumzStrings.Home.NewForum] : L[ForumzStrings.Home.EditForum])" Width="min(560px, 100vw)" OnClose="() => forumOpen = false">
     <ChildContent>
-        <Field Label="Group" For="forum-group">
+        <Field Label="@L[ForumzStrings.Common.Group]" For="forum-group">
             <InputSelect id="forum-group" class="nf-input" @bind-Value="forumForm.GroupId">
                 @if (structure is not null)
                 {
@@ -143,40 +143,40 @@
                 }
             </InputSelect>
         </Field>
-        <Field Label="Name" For="forum-name">
+        <Field Label="@L[ForumzStrings.Common.Name]" For="forum-name">
             <InputText id="forum-name" class="nf-input" @bind-Value="forumForm.Name" />
         </Field>
-        <Field Label="Description" For="forum-description">
+        <Field Label="@L[ForumzStrings.Common.Description]" For="forum-description">
             <InputTextArea id="forum-description" class="nf-textarea" rows="4" @bind-Value="forumForm.Description" />
         </Field>
-        <Field Label="Order" For="forum-order">
+        <Field Label="@L[ForumzStrings.Common.Order]" For="forum-order">
             <InputNumber id="forum-order" class="nf-input" @bind-Value="forumForm.DisplayOrder" />
         </Field>
     </ChildContent>
     <Footer>
-        <button type="button" class="nf-button" @onclick="() => forumOpen = false">Cancel</button>
-        <button type="button" class="nf-button nf-button-primary" @onclick="SaveForumAsync">Save</button>
+        <button type="button" class="nf-button" @onclick="() => forumOpen = false">@L[ForumzStrings.Common.Cancel]</button>
+        <button type="button" class="nf-button nf-button-primary" @onclick="SaveForumAsync">@L[ForumzStrings.Common.Save]</button>
     </Footer>
 </Drawer>
 
-<Drawer Open="settingsOpen" Scrim="true" Title="Forum settings" Width="min(560px, 100vw)" OnClose="() => settingsOpen = false">
+<Drawer Open="settingsOpen" Scrim="true" Title="@L[ForumzStrings.Home.ForumSettings]" Width="min(560px, 100vw)" OnClose="() => settingsOpen = false">
     <ChildContent>
         @if (settings is not null)
         {
-            <Field Label="Topics per page" For="set-topics"><InputNumber id="set-topics" class="nf-input" @bind-Value="settings.TopicsPageSize" /></Field>
-            <Field Label="Posts per page" For="set-posts"><InputNumber id="set-posts" class="nf-input" @bind-Value="settings.PostsPageSize" /></Field>
-            <Field Label="Subject length" For="set-subject"><InputNumber id="set-subject" class="nf-input" @bind-Value="settings.SubjectMaxLength" /></Field>
-            <Field Label="Post length" For="set-post"><InputNumber id="set-post" class="nf-input" @bind-Value="settings.PostMaxLength" /></Field>
-            <label class="nf-check"><input type="checkbox" @bind="settings.AllowUsersToEditPosts" /> Members can edit their posts</label>
-            <label class="nf-check"><input type="checkbox" @bind="settings.AllowUsersToDeletePosts" /> Members can delete their posts</label>
-            <label class="nf-check"><input type="checkbox" @bind="settings.AllowUsersToManageSubscriptions" /> Members can subscribe</label>
-            <label class="nf-check"><input type="checkbox" @bind="settings.SignaturesEnabled" /> Signatures</label>
-            <label class="nf-check"><input type="checkbox" @bind="settings.RelativeDates" /> Relative dates</label>
-            <label class="nf-check"><input type="checkbox" @bind="settings.FeedsEnabled" /> RSS feeds</label>
+            <Field Label="@L[ForumzStrings.Settings.TopicsPerPage]" For="set-topics"><InputNumber id="set-topics" class="nf-input" @bind-Value="settings.TopicsPageSize" /></Field>
+            <Field Label="@L[ForumzStrings.Settings.PostsPerPage]" For="set-posts"><InputNumber id="set-posts" class="nf-input" @bind-Value="settings.PostsPageSize" /></Field>
+            <Field Label="@L[ForumzStrings.Settings.SubjectLength]" For="set-subject"><InputNumber id="set-subject" class="nf-input" @bind-Value="settings.SubjectMaxLength" /></Field>
+            <Field Label="@L[ForumzStrings.Settings.PostLength]" For="set-post"><InputNumber id="set-post" class="nf-input" @bind-Value="settings.PostMaxLength" /></Field>
+            <label class="nf-check"><input type="checkbox" @bind="settings.AllowUsersToEditPosts" /> @L[ForumzStrings.Settings.MembersCanEdit]</label>
+            <label class="nf-check"><input type="checkbox" @bind="settings.AllowUsersToDeletePosts" /> @L[ForumzStrings.Settings.MembersCanDelete]</label>
+            <label class="nf-check"><input type="checkbox" @bind="settings.AllowUsersToManageSubscriptions" /> @L[ForumzStrings.Settings.MembersCanSubscribe]</label>
+            <label class="nf-check"><input type="checkbox" @bind="settings.SignaturesEnabled" /> @L[ForumzStrings.Settings.Signatures]</label>
+            <label class="nf-check"><input type="checkbox" @bind="settings.RelativeDates" /> @L[ForumzStrings.Settings.RelativeDates]</label>
+            <label class="nf-check"><input type="checkbox" @bind="settings.FeedsEnabled" /> @L[ForumzStrings.Settings.RssFeeds]</label>
         }
     </ChildContent>
     <Footer>
-        <button type="button" class="nf-button" @onclick="() => settingsOpen = false">Cancel</button>
-        <button type="button" class="nf-button nf-button-primary" @onclick="SaveSettingsAsync">Save</button>
+        <button type="button" class="nf-button" @onclick="() => settingsOpen = false">@L[ForumzStrings.Common.Cancel]</button>
+        <button type="button" class="nf-button nf-button-primary" @onclick="SaveSettingsAsync">@L[ForumzStrings.Common.Save]</button>
     </Footer>
 </Drawer>

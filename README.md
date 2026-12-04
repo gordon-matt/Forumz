@@ -27,6 +27,7 @@ builder.Services.AddForumz(options =>
 builder.Services.AddForumzSqlServer(connectionString);
 // or AddForumzSqlite, AddForumzNpgsql, AddForumzMySql
 
+app.UseForumz();
 app.MapForumz();
 ```
 
@@ -66,6 +67,7 @@ A host that adds WebFilez must let Pickstack map the Blazor circuit at `/_blazor
 - Send a direct message from a post. The first time, the other person is asked to connect. After they accept, you can chat and see when they are online. Rooms are off.
 - Set a display name, a signature, and a profile photo. The built-in photo store uses `ProfilePhotoPath` under wwwroot. Replace `IProfileProvider` to store photos somewhere else.
 - RSS at `/forums/feed` and `/forums/forum/{id}/feed`.
+- Language packs for the forum pages and the service messages. A host that calls `AddLocalize()` can override keys that start with `Forumz/`.
 - Create groups and forums, and change settings, from the forum home. Those controls are shown to someone who can manage the forum.
 
 ## Sample

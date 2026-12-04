@@ -14,7 +14,8 @@ public sealed class DefaultProfileProvider(
     IWebHostEnvironment environment,
     IUserContextService users,
     IForumTenantScope tenants,
-    ILogger<DefaultProfileProvider> logger) : IProfileProvider
+    ILogger<DefaultProfileProvider> logger,
+    IStringLocalizer localizer) : IProfileProvider
 {
     private const long MaxBytes = 2 * 1024 * 1024;
 
@@ -64,12 +65,12 @@ public sealed class DefaultProfileProvider(
         string? extension = ExtensionFor(contentType);
         if (extension is null)
         {
-            return Result<ProfileDataModel>.Invalid(new ValidationError(nameof(contentType), "Use a JPEG, PNG, GIF, or WebP image."));
+            return Result<ProfileDataModel>.Invalid(new ValidationError(nameof(contentType), localizer[ForumzStrings.Errors.UseImage]));
         }
 
         if (content is null)
         {
-            return Result<ProfileDataModel>.Invalid(new ValidationError(nameof(content), "Choose an image."));
+            return Result<ProfileDataModel>.Invalid(new ValidationError(nameof(content), localizer[ForumzStrings.Errors.ChooseImage]));
         }
 
         var directory = PhotoDirectory();
@@ -95,7 +96,7 @@ public sealed class DefaultProfileProvider(
                     total += read;
                     if (total > MaxBytes)
                     {
-                        return Result<ProfileDataModel>.Invalid(new ValidationError(nameof(content), "Keep the photo under 2 MB."));
+                        return Result<ProfileDataModel>.Invalid(new ValidationError(nameof(content), localizer[ForumzStrings.Errors.PhotoTooBig]));
                     }
 
                     await output.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
@@ -103,7 +104,7 @@ public sealed class DefaultProfileProvider(
 
                 if (total == 0)
                 {
-                    return Result<ProfileDataModel>.Invalid(new ValidationError(nameof(content), "Choose an image."));
+                    return Result<ProfileDataModel>.Invalid(new ValidationError(nameof(content), localizer[ForumzStrings.Errors.ChooseImage]));
                 }
             }
 
@@ -163,23 +164,23 @@ public sealed class DefaultProfileProvider(
     {
         string? current = users.GetCurrentUserId();
         return string.IsNullOrWhiteSpace(current)
-            ? Result.Forbidden("Sign in to change your photo.")
+            ? Result.Forbidden(localizer[ForumzStrings.Errors.SignInPhoto])
             : string.Equals(current, userId, StringComparison.Ordinal)
             ? Result.Success()
-            : Result.Forbidden("You can only change your own photo.");
+            : Result.Forbidden(localizer[ForumzStrings.Errors.OwnPhotoOnly]);
     }
 
     private Result<string> PhotoDirectory()
     {
         if (string.IsNullOrEmpty(environment.WebRootPath))
         {
-            return Result<string>.Error("The site has no wwwroot directory.");
+            return Result<string>.Error(localizer[ForumzStrings.Errors.NoWebRoot]);
         }
 
         string? relative = NormalizePath(options.Value.ProfilePhotoPath);
         if (relative is null)
         {
-            return Result<string>.Invalid(new ValidationError(nameof(ForumzOptions.ProfilePhotoPath), "The profile photo folder must stay under wwwroot."));
+            return Result<string>.Invalid(new ValidationError(nameof(ForumzOptions.ProfilePhotoPath), localizer[ForumzStrings.Errors.PhotoFolder]));
         }
 
         string root = Path.GetFullPath(environment.WebRootPath);
@@ -187,7 +188,7 @@ public sealed class DefaultProfileProvider(
         string prefix = root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
         return full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
             ? Result<string>.Success(full)
-            : Result<string>.Invalid(new ValidationError(nameof(ForumzOptions.ProfilePhotoPath), "The profile photo folder must stay under wwwroot."));
+            : Result<string>.Invalid(new ValidationError(nameof(ForumzOptions.ProfilePhotoPath), localizer[ForumzStrings.Errors.PhotoFolder]));
     }
 
     private string FileKey(string userId)

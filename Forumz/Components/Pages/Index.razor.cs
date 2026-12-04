@@ -88,13 +88,13 @@ public partial class Index
         }
 
         groupOpen = false;
-        Toasts.Success("Group saved.");
+        Toasts.Success(L[ForumzStrings.Home.GroupSaved]);
         await LoadAsync();
     }
 
     private async Task DeleteGroupAsync(ForumGroupEditModel group)
     {
-        bool confirmed = await Dialogs.ConfirmAsync("Delete this group?", group.Name, "Delete", isDestructive: true);
+        bool confirmed = await Dialogs.ConfirmAsync(L[ForumzStrings.Home.DeleteGroupTitle], group.Name, L[ForumzStrings.Common.Delete], isDestructive: true);
         if (!confirmed)
         {
             return;
@@ -107,7 +107,7 @@ public partial class Index
             return;
         }
 
-        Toasts.Success("Group deleted.");
+        Toasts.Success(L[ForumzStrings.Home.GroupDeleted]);
         await LoadAsync();
     }
 
@@ -141,16 +141,16 @@ public partial class Index
         }
 
         forumOpen = false;
-        Toasts.Success("Forum saved.");
+        Toasts.Success(L[ForumzStrings.Home.ForumSaved]);
         await LoadAsync();
     }
 
     private async Task DeleteForumAsync(ForumEditModel forum)
     {
         bool confirmed = await Dialogs.ConfirmAsync(
-            "Delete this forum?",
-            "Topics and posts in it are deleted too.",
-            "Delete",
+            L[ForumzStrings.Home.DeleteForumTitle],
+            L[ForumzStrings.Home.DeleteForumBody],
+            L[ForumzStrings.Common.Delete],
             isDestructive: true,
             forum.Name);
         if (!confirmed)
@@ -165,7 +165,7 @@ public partial class Index
             return;
         }
 
-        Toasts.Success("Forum deleted.");
+        Toasts.Success(L[ForumzStrings.Home.ForumDeleted]);
         await LoadAsync();
     }
 
@@ -240,7 +240,7 @@ public partial class Index
         settingsOpen = false;
         feedsEnabled = settings.FeedsEnabled;
         relative = settings.RelativeDates;
-        Toasts.Success("Settings saved.");
+        Toasts.Success(L[ForumzStrings.Home.SettingsSaved]);
     }
 
     private sealed class GroupForm
