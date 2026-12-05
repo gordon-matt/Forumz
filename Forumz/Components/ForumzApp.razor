@@ -3,7 +3,7 @@
 @inject IOptions<ForgeUiOptions> UiOptions
 
 <!DOCTYPE html>
-<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name" data-theme="@InitialTheme" data-nf-storage-key="@StorageKey">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")" data-theme="@InitialTheme" data-nf-storage-key="@StorageKey">
 
 <head>
     <meta charset="utf-8" />
