@@ -12,10 +12,10 @@
     <PackageVersion Include="EasyChatz.Data.Sql" Version="2.0.4" />
     <PackageVersion Include="EasyChatz.Data.Sqlite" Version="2.0.4" />
     <PackageVersion Include="Extenso.Data.Entity" Version="10.2.2" />
-    <PackageVersion Include="Heroicsoft.NetForge.Abstractions" Version="1.3.2" />
-    <PackageVersion Include="Heroicsoft.NetForge.Components" Version="1.3.2" />
-    <PackageVersion Include="Heroicsoft.NetForge.Results" Version="1.3.2" />
-    <PackageVersion Include="Heroicsoft.NetForge.WebAssets" Version="1.3.2" />
+    <PackageVersion Include="Heroicsoft.NetForge.Abstractions" Version="1.3.3" />
+    <PackageVersion Include="Heroicsoft.NetForge.Components" Version="1.3.3" />
+    <PackageVersion Include="Heroicsoft.NetForge.Results" Version="1.3.3" />
+    <PackageVersion Include="Heroicsoft.NetForge.WebAssets" Version="1.3.3" />
     <PackageVersion Include="HtmlSanitizer" Version="10.0.1120" />
     <PackageVersion Include="Localize.Components" Version="1.3.1.1" />
     <PackageVersion Include="Localize.Core" Version="1.3.1.1" />
@@ -24,7 +24,7 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.14" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.12" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
     <PackageVersion Include="Pickstack" Version="1.0.13" />

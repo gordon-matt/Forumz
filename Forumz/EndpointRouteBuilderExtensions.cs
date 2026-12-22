@@ -4,9 +4,7 @@ using Heroicsoft.NetForge.Components;
 using Heroicsoft.NetForge.Results;
 using Heroicsoft.NetForge.WebAssets;
 using Localize.Components;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.AspNetCore.StaticFiles;
 
 namespace Forumz;
 
@@ -65,10 +63,10 @@ public static class EndpointRouteBuilderExtensions
             group.MapGet("forum/{forumId:int}/feed", (int forumId, IForumService forums, HttpContext context, CancellationToken cancellationToken) =>
                 FeedAsync(forums, context, forumId, cancellationToken));
 
-            group.MapGet("_framework/blazor.web.js", ServeBlazorScript).ExcludeFromDescription();
+            group.MapBlazorFrameworkFiles();
             // The document base href is the mount path. Blazor resolves a "./_content/..."
             // import against that base, so the same static assets must also answer there.
-            group.MapGet("_content/{**path}", ServeContent).ExcludeFromDescription();
+            group.MapMountedContentFiles();
 
             group.MapRazorComponents<Components.ForumzApp>()
                 .AddInteractiveServerRenderMode()
@@ -183,39 +181,4 @@ public static class EndpointRouteBuilderExtensions
         return Results.Text(RssDocument.Write(result.Value, baseUrl), "text/xml; charset=utf-8");
     }
 
-    private static IResult ServeContent(string path, IWebHostEnvironment environment)
-    {
-        if (path.Contains("..", StringComparison.Ordinal))
-        {
-            return Results.NotFound();
-        }
-
-        var file = environment.WebRootFileProvider.GetFileInfo($"_content/{path}");
-        if (!file.Exists)
-        {
-            return Results.NotFound();
-        }
-
-        var types = new FileExtensionContentTypeProvider();
-        if (!types.TryGetContentType(path, out string? contentType))
-        {
-            contentType = "application/octet-stream";
-        }
-
-        return file.PhysicalPath is { } physicalPath
-            ? Results.File(physicalPath, contentType)
-            : Results.Stream(file.CreateReadStream(), contentType, lastModified: file.LastModified);
-    }
-
-    private static IResult ServeBlazorScript(IWebHostEnvironment environment)
-    {
-        var file = environment.WebRootFileProvider.GetFileInfo("_framework/blazor.web.js");
-        return !file.Exists
-            ? Results.Problem(
-                "blazor.web.js was not found in the web root. Forumz needs the host to be built with the ASP.NET Core Web SDK.",
-                statusCode: StatusCodes.Status404NotFound)
-            : file.PhysicalPath is { } physicalPath
-                ? Results.File(physicalPath, "text/javascript")
-                : Results.Stream(file.CreateReadStream(), "text/javascript", lastModified: file.LastModified);
-    }
 }

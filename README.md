@@ -33,6 +33,8 @@ app.MapForumz();
 
 Browse to `/forums`.
 
+The forum document sets `<base href>` to the mount path, so `MapForumz` also serves the host `_framework` files, including Development JS initializers, under that path. When the forum keeps its own document, `./_content/...` imports are served there as well.
+
 Reading is anonymous. Posting needs a signed-in user. The default rules let anyone read, a signed-in user post, and an administrator (`Administrator` role) create forums and moderate. Replace `IForumAccess` to use the host's own permissions.
 
 A multi-tenant host replaces `IForumTenantScope` and returns the current tenant on every call, including inside the Blazor circuit and on the chat hub. Null means one shared forum. Direct messages use that same tenant, so a single-tenant host does not configure chat tenancy separately.
