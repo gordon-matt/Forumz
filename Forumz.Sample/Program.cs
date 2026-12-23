@@ -74,7 +74,7 @@ switch (provider)
         break;
 
     case Constants.DatabaseProviders.MySql:
-        builder.Services.AddForumzMySql(connectionString!);
+        builder.Services.AddForumzMySql(connectionString!, builder.Configuration["Database:ServerVersion"]);
         break;
 
     default:

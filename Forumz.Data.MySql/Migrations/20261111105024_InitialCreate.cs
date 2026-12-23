@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore.Migrations;
-using MySql.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
@@ -12,14 +12,14 @@ public partial class InitialCreate : Migration
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.AlterDatabase()
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Forumz_Groups",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 Name = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false),
                 DisplayOrder = table.Column<int>(type: "int", nullable: false),
@@ -27,14 +27,14 @@ public partial class InitialCreate : Migration
                 UpdatedOnUtc = table.Column<DateTime>(type: "datetime(6)", nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_Forumz_Groups", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Forumz_Members",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 UserId = table.Column<string>(type: "varchar(450)", maxLength: 450, nullable: false),
                 DisplayName = table.Column<string>(type: "varchar(256)", maxLength: 256, nullable: false),
@@ -44,14 +44,14 @@ public partial class InitialCreate : Migration
                 UpdatedOnUtc = table.Column<DateTime>(type: "datetime(6)", nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_Forumz_Members", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Forumz_Messages",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 FromUserId = table.Column<string>(type: "varchar(450)", maxLength: 450, nullable: false),
                 ToUserId = table.Column<string>(type: "varchar(450)", maxLength: 450, nullable: false),
@@ -63,14 +63,14 @@ public partial class InitialCreate : Migration
                 CreatedOnUtc = table.Column<DateTime>(type: "datetime(6)", nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_Forumz_Messages", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Forumz_Preferences",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 AllowUsersToEditPosts = table.Column<bool>(type: "tinyint(1)", nullable: false),
                 AllowUsersToDeletePosts = table.Column<bool>(type: "tinyint(1)", nullable: false),
@@ -93,14 +93,14 @@ public partial class InitialCreate : Migration
                 FeedCount = table.Column<int>(type: "int", nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_Forumz_Preferences", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Forumz_Subscriptions",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 UserId = table.Column<string>(type: "varchar(450)", maxLength: 450, nullable: false),
                 ForumId = table.Column<int>(type: "int", nullable: false),
@@ -108,14 +108,14 @@ public partial class InitialCreate : Migration
                 CreatedOnUtc = table.Column<DateTime>(type: "datetime(6)", nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_Forumz_Subscriptions", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Forumz_Forums",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 ForumGroupId = table.Column<int>(type: "int", nullable: false),
                 Name = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false),
                 Description = table.Column<string>(type: "varchar(4000)", maxLength: 4000, nullable: false),
@@ -139,14 +139,14 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Restrict);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Forumz_Topics",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 ForumId = table.Column<int>(type: "int", nullable: false),
                 UserId = table.Column<string>(type: "varchar(450)", maxLength: 450, nullable: false),
                 TopicType = table.Column<byte>(type: "tinyint unsigned", nullable: false),
@@ -169,14 +169,14 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Restrict);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Forumz_Posts",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TopicId = table.Column<int>(type: "int", nullable: false),
                 UserId = table.Column<string>(type: "varchar(450)", maxLength: 450, nullable: false),
                 Text = table.Column<string>(type: "longtext", nullable: false),
@@ -194,7 +194,7 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Restrict);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateIndex(
             name: "IX_Forumz_Forums_ForumGroupId_DisplayOrder",
